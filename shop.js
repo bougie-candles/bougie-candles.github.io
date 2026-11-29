@@ -23,7 +23,7 @@ var P={
 "Gift box with tree, snowflake and gingerbread candles":{n:"بوكس جيفت",p:170},
 "White jar candle with dark red snowflake topper":{n:"جار بنجمة ثلج بوردو",p:180,bd:1},
 "Daisy jar candle on Bougie Merry Christmas card":{n:"جار ديزي على كارت",p:170,bd:1},
-"Wavy white candle with pink bows and hearts":{n:"شمعة مموجة بالفيونكات",p:null},
+"Wavy white candle with pink bows and hearts":{n:"شمعة مموجة بالفيونكات",p:null,bd:3},
 "Pink flower jar candle on Bougie Merry Christmas card":{n:"جار زهرة وردي على كارت",p:200},
 "Gnome and Christmas tree jar candles with lids":{n:"جار جنوم + جار شجرة (الاتنين سوا)",p:280,bd:2},
 "Gnome and tree jar candles open and closed":{n:"جار جنوم + جار شجرة (الاتنين سوا)",p:280,bd:2}
@@ -88,6 +88,7 @@ function cartView(){
  var form=el("form");form.noValidate=true;
  function fld(lab,name,type,area){form.appendChild(el("label","sp-f",lab));var i=area?el("textarea","sp-in"):el("input","sp-in");if(!area)i.type=type;i.name=name;i.maxLength=area?300:80;if(area)i.rows=2;if(name==="phone"){i.inputMode="tel";i.maxLength=15}form.appendChild(i);return i}
  var nm=fld("الاسم","name","text"),ph=fld("رقم التليفون","phone","tel"),ad=fld("العنوان","address","text",true);
+ var nt=fld("ملاحظات / تخصيص (اختياري)","note","text",true);
  var hp=el("input","sp-hp");hp.name="website";hp.tabIndex=-1;hp.autocomplete="off";form.appendChild(hp);
  var msg=el("div","sp-note");form.appendChild(msg);
 var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type="submit";form.appendChild(go);
@@ -96,7 +97,7 @@ var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type
   if(n.length<2||!/^[0-9+]{8,15}$/.test(p)||a.length<6){msg.textContent="من فضلك اكتب الاسم ورقم التليفون والعنوان صح.";return}
   var no="BG-"+Math.floor(1000+Math.random()*9000);
   var lines=cart.map(function(i){return "• "+i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+" = "+(i.u*i.q)+" جنيه"+(i.img&&/^https:\/\/yassabadr4\.github\.io\//.test(i.img)?"\n"+i.img:"")}).join("\n");
-  var text="طلب جديد "+no+"\n\n"+lines+(dc?"\n\nالاتنين سوا ٢٨٠: خصم "+dc+" جنيه":"")+"\n\nالإجمالي: "+t+" جنيه"+(approx?" (تقريبي)":"")+"\n\nالاسم: "+n+"\nالتليفون: "+p+"\nالعنوان: "+a;
+  var text="طلب جديد "+no+"\n\n"+lines+(dc?"\n\nالاتنين سوا ٢٨٠: خصم "+dc+" جنيه":"")+"\n\nالإجمالي: "+t+" جنيه"+(approx?" (تقريبي)":"")+"\n\nالاسم: "+n+"\nالتليفون: "+p+"\nالعنوان: "+a+(nt.value.trim()?"\n\nملاحظات / تخصيص: "+nt.value.trim().slice(0,300):"");
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(text);
   if(window.BG_DRY){window.BG_LAST=url}
   cart=[];save();sheet.textContent="";var x2=el("button","sp-x","×");x2.onclick=close;sheet.appendChild(x2);
@@ -135,7 +136,7 @@ function enhance(){addSnow();
   var u=d.sizes?d.sizes[0][1]:d.p;
   if(u==null){b.className+=" ask";b.textContent="السعر عند الطلب"}
   else{if(d.sizes||d.from)b.appendChild(el("i","","من"));b.appendChild(el("b","",u));b.appendChild(el("small","","جنيه"))}
-  if(d.bd){var bt=el("div","sp-bd","الاتنين سوا ٢٨٠");f.appendChild(bt)}
+  if(d.bd){var bt=el("div","sp-bd",d.bd===3?"ممكن تخصيص":"الاتنين سوا ٢٨٠");f.appendChild(bt)}
   f.appendChild(b);f.tabIndex=0;f.setAttribute("role","button");
   var go=function(){product(img.alt,img.currentSrc||img.src)};f.addEventListener("click",go);f.addEventListener("keydown",function(e){if(e.key==="Enter")go()})})}
 function init(){mount();upd();enhance();new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true})}
