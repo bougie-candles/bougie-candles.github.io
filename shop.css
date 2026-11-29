@@ -46,3 +46,5 @@
 .sp-sheet h3{font-size:24px;letter-spacing:.3px;font-weight:600}
 .sp-sheet img{box-shadow:0 14px 40px #0009;border:1px solid #d9b25f44}
 .sp-btn{letter-spacing:.4px;box-shadow:0 10px 26px #d9b25f33}
+.sp-btn{box-sizing:border-box}
+.sp-sheet{overflow-x:hidden}
