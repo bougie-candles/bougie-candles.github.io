@@ -48,3 +48,4 @@
 .sp-btn{letter-spacing:.4px;box-shadow:0 10px 26px #d9b25f33}
 .sp-btn{box-sizing:border-box}
 .sp-sheet{overflow-x:hidden}
+.sp-bd{position:absolute;top:10px;right:10px;background:linear-gradient(135deg,#e8c97a,#b8893a);color:#2a0a10;font-weight:700;font-size:12px;padding:4px 10px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.4);z-index:3;pointer-events:none}
