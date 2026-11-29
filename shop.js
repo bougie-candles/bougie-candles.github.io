@@ -3,7 +3,7 @@
 var WA="201146485231";
 var P={
 "Gold-rimmed Bougie card with a red bells shape":{n:"كارد الأجراس",p:15},
-"Christmas shapes next to a golden reindeer":{n:"مجموعة أشكال الكريسماس",p:null},
+"Christmas shapes next to a golden reindeer":{n:"مجموعة أشكال الكريسماس",p:null,disp:1},
 "Gingerbread shape in a bag with a Bougie tag":{n:"جينجر بريد في كيس",p:35},
 "Gift-box shape in a bag with a Bougie tag":{n:"هدية بوكس صغيرة في كيس",p:25},
 "Cream Bougie card with a gold-flecked tree shape":{n:"كارد الشجرة",p:15},
@@ -133,7 +133,7 @@ function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  if(ref&&ref.parentNode&&ref.parentNode.parentNode===g)g.insertBefore(f,ref.parentNode.nextSibling);else g.appendChild(f)})}
 function enhance(){addSnow();
  var figs=document.querySelectorAll(".bg-gal figure:not([data-sp])");
- [].forEach.call(figs,function(f){var img=f.querySelector("img");if(!img)return;var d=P[img.alt];if(!d)return;
+ [].forEach.call(figs,function(f){var img=f.querySelector("img");if(!img)return;var d=P[img.alt];if(!d||d.disp)return;
   f.setAttribute("data-sp","1");var b=el("div","sp-badge");
   var u=d.sizes?d.sizes[0][1]:d.p;
   if(u==null){b.className+=" ask";b.textContent="السعر عند الطلب"}
