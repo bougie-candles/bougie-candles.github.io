@@ -17,13 +17,13 @@ var P={
 "Green Bougie card with a chocolate snowflake shape":{n:"كارد النجمة الشوكولاتة",p:15},
 "White Santa hat shape in hand":{n:"سانتا هات أبيض",p:45},
 "Santa face shape in hand":{n:"وش سانتا",p:40},
-"Purple and white star candle with a dome candle":{n:"نجمة ودوم بنفسجي",p:60},
+"Purple and white star candle with a dome candle":{n:"النجمة والقبة (الاتنين سوا)",p:60},
 "Red Santa hat candle in a bag":{n:"سانتا هات أحمر في كيس",p:45},
 "Santa face candle on a Bougie card":{n:"وش سانتا بالكارت",p:40},
 "Gift box with tree, snowflake and gingerbread candles":{n:"بوكس جيفت",p:170},
 "White jar candle with dark red snowflake topper":{n:"جار بنجمة ثلج بوردو",p:180,bd:1},
 "Daisy jar candle on Bougie Merry Christmas card":{n:"جار ديزي على كارت",p:170,bd:1},
-"Wavy white candle with pink bows and hearts":{n:"تصميمات مخصوصة",p:null,bd:3,imgs:["./wavy-bows.jpg?v=1","./zigzag-custom.jpg?v=1","./zigzag-blue.jpg?v=1","./zigzag-yellow.jpg?v=1"]},
+"Wavy white candle with pink bows and hearts":{n:"تصميمات مخصوصة",p:null,bd:3,imgs:["./wavy-bows.jpg?v=1","./zigzag-custom.jpg?v=1","./zigzag-blue.jpg?v=1","./zigzag-yellow.jpg?v=1","./zigzag-butterfly.jpg?v=1"]},
 "Pink flower jar candle on Bougie Merry Christmas card":{n:"جار زهرة وردي على كارت",p:200},
 "Gnome and Christmas tree jar candles with lids":{n:"جار جنوم + جار شجرة (الاتنين سوا)",p:280,bd:2}
 };
