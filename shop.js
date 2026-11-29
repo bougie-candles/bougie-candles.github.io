@@ -8,13 +8,15 @@ var P={
 "Gift-box shape in a bag with a Bougie tag":{n:"هدية بوكس صغيرة في كيس",p:25},
 "Cream Bougie card with a gold-flecked tree shape":{n:"كارد الشجرة",p:15},
 "Glittery snowman shape in a bag":{n:"رجل الثلج الجليتر",p:45},
-"Two jar candles with a flower and daisies":{n:"جارات الزهور",p:null},
+"Two jar candles with a flower and daisies":{n:"جارات الزهور",p:80,from:true},
 "Jar candle topped with a tree shape":{n:"جار الشجرة",p:80,from:true},
 "Basket full of small Christmas shapes":{n:"سلة أشكال صغيرة",p:null},
-"Green and red star and berry shapes on a wood slice":{n:"نجمة وزهرة خضراء",p:120},
+"Green and red star and berry shapes on a wood slice":{n:"نجمة وزهرة خضراء",p:130},
 "White snowflake shape in a bag":{n:"سنو فليك أبيض في كيس",p:45},
 "Gingerbread girl shape in a bag with a Bougie tag":{n:"جينجر بريد بنت في كيس",p:45},
-"Green Bougie card with a chocolate snowflake shape":{n:"كارد النجمة الشوكولاتة",p:15}
+"Green Bougie card with a chocolate snowflake shape":{n:"كارد النجمة الشوكولاتة",p:15},
+"White Santa hat shape in hand":{n:"سانتا هات أبيض",p:45},
+"Santa face shape in hand":{n:"وش سانتا",p:40}
 };
 var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
@@ -94,7 +96,9 @@ var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type
 fab.onclick=cartView;
 var EXTRA=[["White snowflake shape in a bag","./snowflake-hand.jpg?v=1","Glittery snowman shape in a bag"],
 ["Gingerbread girl shape in a bag with a Bougie tag","./gingerbread-girl.jpg?v=1","Gingerbread shape in a bag with a Bougie tag"],
-["Green Bougie card with a chocolate snowflake shape","./bg-n01.jpg","Cream Bougie card with a gold-flecked tree shape"]];
+["Green Bougie card with a chocolate snowflake shape","./bg-n01.jpg","Cream Bougie card with a gold-flecked tree shape"],
+["White Santa hat shape in hand","./santa-hat.jpg?v=1","White snowflake shape in a bag"],
+["Santa face shape in hand","./santa-face.jpg?v=1","White Santa hat shape in hand"]];
 function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
  var f=document.createElement("figure");f.className="bg-tall";f.setAttribute("data-ex",k);
