@@ -8,7 +8,7 @@ var P={
 "Gift-box shape in a bag with a Bougie tag":{n:"هدية بوكس صغيرة في كيس",p:25},
 "Cream Bougie card with a gold-flecked tree shape":{n:"كارد الشجرة",p:15},
 "Glittery snowman shape in a bag":{n:"رجل الثلج الجليتر",p:45},
-"Two jar candles with a flower and daisies":{n:"جارات الزهور",p:80,from:true},
+"Two jar candles with a flower and daisies":{n:"جارات الزهور",p:80,from:true,hide:1},
 "Jar candle topped with a tree shape":{n:"جار الشجرة",p:80,from:true},
 "Basket full of small Christmas shapes":{n:"سلة أشكال صغيرة",p:10,unit:"للقطعة"},
 "Green and red star and berry shapes on a wood slice":{n:"نجمة وزهرة خضراء",p:130},
@@ -133,7 +133,7 @@ function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  if(ref&&ref.parentNode&&ref.parentNode.parentNode===g)g.insertBefore(f,ref.parentNode.nextSibling);else g.appendChild(f)})}
 function enhance(){addSnow();
  var figs=document.querySelectorAll(".bg-gal figure:not([data-sp])");
- [].forEach.call(figs,function(f){var img=f.querySelector("img");if(!img)return;var d=P[img.alt];if(!d||d.disp)return;
+ [].forEach.call(figs,function(f){var img=f.querySelector("img");if(!img)return;var d=P[img.alt];if(!d)return;if(d.hide){f.style.display="none";return}if(d.disp)return;
   f.setAttribute("data-sp","1");var b=el("div","sp-badge");
   var u=d.sizes?d.sizes[0][1]:d.p;
   if(u==null){b.className+=" ask";b.textContent="السعر عند الطلب"}
