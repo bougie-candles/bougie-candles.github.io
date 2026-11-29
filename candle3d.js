@@ -1,7 +1,7 @@
 (function(){
 "use strict";
 var rm=window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches;
-var lowEnd=(navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=3)||(navigator.deviceMemory&&navigator.deviceMemory<=2);
+var force=/[?&]c3=1/.test(location.search);var lowEnd=!force&&((navigator.hardwareConcurrency&&navigator.hardwareConcurrency<=2)||(navigator.deviceMemory&&navigator.deviceMemory<=2));
 function el(t,c){var e=document.createElement(t);if(c)e.className=c;return e}
 function webgl(){try{var c=document.createElement("canvas");return !!(window.WebGLRenderingContext&&(c.getContext("webgl")||c.getContext("experimental-webgl")))}catch(e){return false}}
 var FB='<svg viewBox="0 0 60 150"><defs><linearGradient id="c3w" x1="0" x2="1"><stop offset="0" stop-color="#d9b88a"/><stop offset=".45" stop-color="#fff0d0"/><stop offset="1" stop-color="#b98f5c"/></linearGradient><radialGradient id="c3f" cx=".5" cy=".7"><stop offset="0" stop-color="#fff8d8"/><stop offset=".45" stop-color="#ffc94d"/><stop offset="1" stop-color="#e3283a"/></radialGradient></defs><rect x="12" y="62" width="36" height="84" rx="5" fill="url(#c3w)"/><ellipse cx="30" cy="62" rx="18" ry="4.5" fill="#f6dcae"/><rect x="8" y="100" width="44" height="9" fill="#c2182b"/><rect x="29" y="46" width="2.4" height="16" fill="#3a2418"/><g class="fx-fl"><path d="M30 8 C44 28 42 46 30 50 C18 46 16 28 30 8z" fill="url(#c3f)"/></g><g class="fx-fl2"><path d="M30 26 C36 36 35 46 30 48 C25 46 24 36 30 26z" fill="#fff8d8" opacity=".9"/></g></svg>';
