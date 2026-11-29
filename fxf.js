@@ -13,8 +13,6 @@ function build(){
  f.innerHTML='<h2>أسئلة بتتسأل كتير</h2>'+
  '<details><summary>أطلب إزاي؟</summary><p>افتح المنتج، اختار الكمية وضيفه للسلة. بعد ما تخلص اضغط "افتح واتساب" وابعت الرسالة الجاهزة. الطلب مش بيتبعت إلا لما تبعته انت.</p></details>'+
  '<details><summary>التوصيل والدفع؟</summary><p>التوصيل والدفع بنتفق عليهم على الواتساب.</p></details>'+
- '<details><summary>يعني إيه "السعر عند الطلب"؟</summary><p>المنتج ده سعره مش معروض على الموقع. اسأل عنه على الواتساب وهنقولك.</p></details>'+
- '<details><summary>أسعار الكروت والأحجام؟</summary><p>الكارد بـ ١٥ جنيه. الجينجر بريد من ٣٥ جنيه (صغير ٣٥، كبير ٤٥).</p></details>'+
  '<details><summary>عايز حاجة مش موجودة على الموقع؟</summary><p>ابعتلنا على الواتساب واحنا نرد عليك.</p></details>';
  anchor.parentNode.insertBefore(s,anchor);anchor.parentNode.insertBefore(f,anchor);return true}
 var iv=setInterval(function(){if(build())clearInterval(iv)},400);setTimeout(function(){clearInterval(iv)},15000);
