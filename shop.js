@@ -4,7 +4,7 @@ var WA="201146485231";
 var P={
 "Gold-rimmed Bougie card with a red bells shape":{n:"كارد الأجراس",p:15},
 "Christmas shapes next to a golden reindeer":{n:"مجموعة أشكال الكريسماس",p:null},
-"Gingerbread shape in a bag with a Bougie tag":{n:"جينجر بريد في كيس",sizes:[["صغير",35],["كبير",45]]},
+"Gingerbread shape in a bag with a Bougie tag":{n:"جينجر بريد في كيس",p:35},
 "Gift-box shape in a bag with a Bougie tag":{n:"هدية بوكس صغيرة في كيس",p:25},
 "Cream Bougie card with a gold-flecked tree shape":{n:"كارد الشجرة",p:15},
 "Glittery snowman shape in a bag":{n:"رجل الثلج الجليتر",p:45},
