@@ -16,3 +16,4 @@
 .ff-faq details[open] summary:after{content:"−"}
 .ff-faq details p{margin:0;padding:0 16px 16px;line-height:1.8}
 @media(max-width:700px){.ff-steps{grid-template-columns:1fr}}
+.ff-ig{display:block;margin:18px auto 0;width:max-content;max-width:100%;padding:11px 22px;border-radius:999px;border:1px solid #d9b25faa;color:#f3d58a;text-decoration:none;font-weight:600;text-align:center;direction:rtl}

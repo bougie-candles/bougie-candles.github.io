@@ -11,6 +11,6 @@ function build(){
  '<details><summary>أطلب إزاي؟</summary><p>افتح المنتج، اختار الكمية وضيفه للسلة. بعد ما تخلص اضغط "افتح واتساب" وابعت الرسالة الجاهزة. الطلب مش بيتبعت إلا لما تبعته انت.</p></details>'+
  '<details><summary>التوصيل والدفع؟</summary><p>التوصيل والدفع بنتفق عليهم على الواتساب.</p></details>'+
  '<details><summary>عايز حاجة مش موجودة على الموقع؟</summary><p>ابعتلنا على الواتساب واحنا نرد عليك.</p></details>';
- anchor.parentNode.insertBefore(f,anchor);return true}
+ var ig=d("a","ff-ig","تابعنا على إنستجرام @bougie_candles_mea");ig.href="https://www.instagram.com/bougie_candles_mea";ig.target="_blank";ig.rel="noopener";f.appendChild(ig);anchor.parentNode.insertBefore(f,anchor);return true}
 var iv=setInterval(function(){if(build())clearInterval(iv)},400);setTimeout(function(){clearInterval(iv)},15000);
 })();
