@@ -29,16 +29,16 @@ function run(){
  renderer.setPixelRatio(Math.min(devicePixelRatio||1,small?1.25:1.75));
  renderer.outputColorSpace=THREE.SRGBColorSpace||undefined;
  stage.insertBefore(renderer.domElement,stage.firstChild);
- var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,50);cam.position.set(0,1.1,7.4);cam.lookAt(0,.5,0);
- scene.add(new THREE.HemisphereLight(0xffe3b0,0x2a0a14,.55));
- var key=new THREE.DirectionalLight(0xfff0d0,.7);key.position.set(3,4,5);scene.add(key);
+ var scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(36,1,.1,50);cam.position.set(0,.9,7.4);cam.lookAt(0,.25,0);
+ scene.add(new THREE.HemisphereLight(0xffe3b0,0x3a1018,1.0));
+ var key=new THREE.DirectionalLight(0xfff0d0,1.3);key.position.set(3,4,5);scene.add(key);
  var rimR=new THREE.PointLight(0xe3283a,2.2,12);rimR.position.set(-4,1.5,-2);scene.add(rimR);
  var rimG=new THREE.PointLight(0xf3d58a,1.6,12);rimG.position.set(4,2,-3);scene.add(rimG);
  var fl=new THREE.PointLight(0xffa640,3.2,9,1.6);fl.position.set(0,2.55,0);scene.add(fl);
  var G=new THREE.Group();scene.add(G);
  /* wax body with melted top */
  var pts=[[0,-1.4],[.62,-1.4],[.66,-1.34],[.66,1.18],[.64,1.26],[.58,1.28],[.5,1.22],[0,1.2]].map(function(p){return new THREE.Vector2(p[0],p[1])});
- var wax=new THREE.Mesh(new THREE.LatheGeometry(pts,56),new THREE.MeshStandardMaterial({color:0xf6e6c6,roughness:.42,metalness:.02,emissive:0x4a2a0c,emissiveIntensity:.35}));G.add(wax);
+ var wax=new THREE.Mesh(new THREE.LatheGeometry(pts,56),new THREE.MeshStandardMaterial({color:0xfff3dc,roughness:.5,metalness:0,emissive:0x8a5524,emissiveIntensity:.55}));G.add(wax);
  /* drips */
  var dm=wax.material;[[.0,1.15,.66,.5],[2.1,1.1,.66,.8],[4.0,1.12,.66,.35],[5.3,1.1,.66,.6]].forEach(function(d){var m=new THREE.Mesh(new THREE.CapsuleGeometry(.07,d[3],4,10),dm);m.position.set(Math.sin(d[0])*d[2],d[1]-d[3]/2-.06,Math.cos(d[0])*d[2]);G.add(m);var b=new THREE.Mesh(new THREE.SphereGeometry(.09,12,12),dm);b.position.set(m.position.x,m.position.y-d[3]/2-.06,m.position.z);G.add(b)});
  /* ribbon and bow */
@@ -56,8 +56,8 @@ function run(){
  var ped2=new THREE.Mesh(new THREE.TorusGeometry(1.3,.03,8,80),gold);ped2.rotation.x=Math.PI/2;ped2.position.y=-1.39;scene.add(ped2);
  /* flame sprites */
  var ft=glowTex(THREE,[[0,"rgba(255,250,220,1)"],[.25,"rgba(255,200,90,.95)"],[.6,"rgba(255,110,40,.35)"],[1,"rgba(227,40,58,0)"]]);
- var flame=new THREE.Sprite(new THREE.SpriteMaterial({map:ft,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));flame.scale.set(.55,1.05,1);flame.position.set(0,1.95,0);scene.add(flame);
- var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(THREE,[[0,"rgba(255,190,100,.5)"],[1,"rgba(255,150,60,0)"]]),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));halo.scale.set(4.2,4.2,1);halo.position.set(0,1.95,0);scene.add(halo);
+ var flame=new THREE.Sprite(new THREE.SpriteMaterial({map:ft,blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));flame.scale.set(.5,1,1);flame.position.set(0,1.95,0);scene.add(flame);
+ var halo=new THREE.Sprite(new THREE.SpriteMaterial({map:glowTex(THREE,[[0,"rgba(255,180,90,.32)"],[1,"rgba(255,150,60,0)"]]),blending:THREE.AdditiveBlending,depthWrite:false,transparent:true}));halo.scale.set(3.4,3.4,1);halo.position.set(0,1.95,0);scene.add(halo);
  /* orbiting baubles */
  var bauble=[];var bm=[new THREE.MeshStandardMaterial({color:0xc2182b,roughness:.2,metalness:.85}),gold];
  for(var i=0;i<6;i++){var m=new THREE.Mesh(new THREE.SphereGeometry(.17+.05*(i%2),24,18),bm[i%2]);m.userData={a:i/6*6.283,r:1.9+(i%3)*.28,y:-.4+(i%3)*.7,s:.25+.05*i};scene.add(m);bauble.push(m)}
@@ -72,7 +72,7 @@ function run(){
  cv.addEventListener("pointermove",function(e){if(!drag)return;vr=(e.clientX-lx)*.012;rot+=vr;lx=e.clientX});
  function up(){drag=false}
  cv.addEventListener("pointerup",up);cv.addEventListener("pointercancel",up);
- function size(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<600?9.4:7.4;cam.updateProjectionMatrix()}
+ function size(){var w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.position.z=w<600?11:8.8;cam.updateProjectionMatrix()}
  size();addEventListener("resize",size);
  new IntersectionObserver(function(es){visible=es[0].isIntersecting}).observe(stage);
  var t0=performance.now(),lastS=scrollY;
@@ -82,7 +82,7 @@ function run(){
   G.rotation.y=rot+scrollY*.0012;G.position.y=Math.sin(t*.9)*.06;
   var f=.9+Math.sin(t*13)*.05+Math.sin(t*7.3)*.06+Math.random()*.04;
   flame.scale.set(.5*f*(1+Math.sin(t*5)*.06),1.05*f,1);flame.material.rotation=Math.sin(t*3.1)*.05;
-  halo.material.opacity=.75+Math.sin(t*9)*.1;fl.intensity=3+Math.sin(t*11)*.5+Math.random()*.3;
+  halo.material.opacity=.8+Math.sin(t*9)*.15;fl.intensity=3+Math.sin(t*11)*.5+Math.random()*.3;
   fl.position.x=Math.sin(t*4)*.04;
   bauble.forEach(function(b,i){var u=b.userData,a=u.a+t*u.s;b.position.set(Math.cos(a)*u.r,u.y+Math.sin(t*1.2+i)*.18,Math.sin(a)*u.r*.55)});
   var p=pg.attributes.position.array;for(var k=0;k<N;k++){p[k*3+1]+=vel[k]*.012;p[k*3]+=Math.sin(t+k)*.0015;if(p[k*3+1]>3.8)p[k*3+1]=-1.6}pg.attributes.position.needsUpdate=true;
