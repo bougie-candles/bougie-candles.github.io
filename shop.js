@@ -16,7 +16,11 @@ var P={
 "Gingerbread girl shape in a bag with a Bougie tag":{n:"جينجر بريد بنت في كيس",p:45},
 "Green Bougie card with a chocolate snowflake shape":{n:"كارد النجمة الشوكولاتة",p:15},
 "White Santa hat shape in hand":{n:"سانتا هات أبيض",p:45},
-"Santa face shape in hand":{n:"وش سانتا",p:40}
+"Santa face shape in hand":{n:"وش سانتا",p:40},
+"Purple and white star candle with a dome candle":{n:"نجمة ودوم بنفسجي",p:60},
+"Red Santa hat candle in a bag":{n:"سانتا هات أحمر في كيس",p:45},
+"Santa face candle on a Bougie card":{n:"وش سانتا بالكارت",p:40},
+"Gift box with tree, snowflake and gingerbread candles":{n:"بوكس جيفت",p:170}
 };
 var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
@@ -98,7 +102,11 @@ var EXTRA=[["White snowflake shape in a bag","./snowflake-hand.jpg?v=1","Glitter
 ["Gingerbread girl shape in a bag with a Bougie tag","./gingerbread-girl.jpg?v=1","Gingerbread shape in a bag with a Bougie tag"],
 ["Green Bougie card with a chocolate snowflake shape","./bg-n01.jpg","Cream Bougie card with a gold-flecked tree shape"],
 ["White Santa hat shape in hand","./santa-hat.jpg?v=1","White snowflake shape in a bag"],
-["Santa face shape in hand","./santa-face.jpg?v=1","White Santa hat shape in hand"]];
+["Santa face shape in hand","./santa-face.jpg?v=1","White Santa hat shape in hand"],
+["Purple and white star candle with a dome candle","./purple-star.jpg?v=1","Santa face shape in hand"],
+["Red Santa hat candle in a bag","./santa-hat-red.jpg?v=1","Purple and white star candle with a dome candle"],
+["Santa face candle on a Bougie card","./santa-face-card.jpg?v=1","Red Santa hat candle in a bag"],
+["Gift box with tree, snowflake and gingerbread candles","./gift-box-170.jpg?v=1","Santa face candle on a Bougie card"]];
 function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
  var f=document.createElement("figure");f.className="bg-tall";f.setAttribute("data-ex",k);
