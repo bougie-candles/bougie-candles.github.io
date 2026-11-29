@@ -6,14 +6,11 @@ function build(){
  if(document.querySelector(".ff-sec"))return true;
  var anchor=document.querySelector(".bg-vid");if(!anchor||!anchor.parentNode)return false;
  var a=d("a","ff-wa",ico+"<span>تواصل على واتساب</span>");a.href=U+encodeURIComponent("أهلاً Bougie، عندي استفسار.");a.target="_blank";a.rel="noopener";a.setAttribute("aria-label","تواصل على واتساب");document.body.appendChild(a);
- var s=d("section","ff-sec");
- s.innerHTML='<h2>إزاي تطلب؟</h2><div class="ff-steps"><div class="ff-step"><b>١</b><p>اختار المنتجات اللي عجبتك وضيفها للسلة</p></div><div class="ff-step"><b>٢</b><p>ابعت الطلب على واتساب بضغطة واحدة</p></div><div class="ff-step"><b>٣</b><p>بنأكد معاك الطلب على الواتساب</p></div></div><div class="ff-note">التوصيل والدفع بنتفق عليهم على الواتساب</div>';
- var cta=d("a","ff-cta","كلمنا على واتساب");cta.href=a.href;cta.target="_blank";cta.rel="noopener";s.appendChild(cta);
  var f=d("section","ff-sec ff-faq");
  f.innerHTML='<h2>أسئلة بتتسأل كتير</h2>'+
  '<details><summary>أطلب إزاي؟</summary><p>افتح المنتج، اختار الكمية وضيفه للسلة. بعد ما تخلص اضغط "افتح واتساب" وابعت الرسالة الجاهزة. الطلب مش بيتبعت إلا لما تبعته انت.</p></details>'+
  '<details><summary>التوصيل والدفع؟</summary><p>التوصيل والدفع بنتفق عليهم على الواتساب.</p></details>'+
  '<details><summary>عايز حاجة مش موجودة على الموقع؟</summary><p>ابعتلنا على الواتساب واحنا نرد عليك.</p></details>';
- anchor.parentNode.insertBefore(s,anchor);anchor.parentNode.insertBefore(f,anchor);return true}
+ anchor.parentNode.insertBefore(f,anchor);return true}
 var iv=setInterval(function(){if(build())clearInterval(iv)},400);setTimeout(function(){clearInterval(iv)},15000);
 })();
