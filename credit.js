@@ -8,7 +8,7 @@
       var d=document.createElement("div");
       d.className="bg-credit";
       d.setAttribute("dir","ltr");
-      d.style.cssText="margin-top:10px;font-size:11px;letter-spacing:.04em;opacity:.7;text-align:center;line-height:1.7";
+      d.style.cssText="margin-top:10px;font-size:11px;letter-spacing:.04em;opacity:.7;text-align:center;line-height:1.7;padding-bottom:70px";
       var a=document.createElement("a");
       a.href="https://wa.me/201091720234";
       a.target="_blank";
