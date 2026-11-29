@@ -1,3 +1,4 @@
+var BASEURL=new URL("./",document.currentScript?document.currentScript.src:location.href).href;
 (function(){
 "use strict";
 var WA="201146485231";
@@ -68,7 +69,7 @@ function product(alt,src){
   var f=cart.filter(function(i){return i.k===key})[0];
   if(f)f.q=Math.min(20,f.q+q);else cart.push({k:key,n:d.n,s:d.sizes?d.sizes[size][0]:"",u:u,q:q,from:!!d.from,unit:d.unit||"",img:src});
   save();say("تمت الإضافة للسلة");if(window.bgBurst)window.bgBurst(add);close()};
- if(d.bd===3){add.disabled=false;add.textContent="اطلب تصميم مخصوص";add.onclick=function(){var key=alt+"|ask";var f=cart.filter(function(i){return i.k===key})[0];if(f)f.q=Math.min(20,f.q+q);else cart.push({k:key,n:d.n,s:"",u:0,q:q,from:false,ask:true,img:d.imgs[0].replace("./","https://yassabadr4.github.io/bougie-christmas/")});save();cartView()};
+ if(d.bd===3){add.disabled=false;add.textContent="اطلب تصميم مخصوص";add.onclick=function(){var key=alt+"|ask";var f=cart.filter(function(i){return i.k===key})[0];if(f)f.q=Math.min(20,f.q+q);else cart.push({k:key,n:d.n,s:"",u:0,q:q,from:false,ask:true,img:d.imgs[0].replace("./",BASEURL)});save();cartView()};
   var nn=sheet.querySelector(".sp-note:last-of-type");[].forEach.call(sheet.querySelectorAll(".sp-note"),function(n){if(/هيتحدد/.test(n.textContent))n.remove()});
   sheet.appendChild(add);
   var wb=el("a","sp-btn sp-btn2","اسأل عن السعر على واتساب");wb.href="https://wa.me/"+WA+"?text="+encodeURIComponent("أهلاً Bougie، عايز/ة أسأل عن سعر تصميم مخصوص.");wb.target="_blank";wb.rel="noopener";sheet.appendChild(wb);draw();open();return}
@@ -99,7 +100,7 @@ var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type
   var n=nm.value.trim(),p=ph.value.replace(/\s/g,""),a=ad.value.trim();
   if(n.length<2||!/^[0-9+]{8,15}$/.test(p)||a.length<6){msg.textContent="من فضلك اكتب الاسم ورقم التليفون والعنوان صح.";return}
   var no="BG-"+Math.floor(1000+Math.random()*9000);
-  var lines=cart.map(function(i){return "• "+i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+(i.ask?" (السعر بنتفق عليه)":" = "+(i.u*i.q)+" جنيه"+(i.unit?" ("+i.u+" "+i.unit+")":""))+(i.img&&/^https:\/\/yassabadr4\.github\.io\//.test(i.img)?"\n"+i.img:"")}).join("\n");
+  var lines=cart.map(function(i){return "• "+i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+(i.ask?" (السعر بنتفق عليه)":" = "+(i.u*i.q)+" جنيه"+(i.unit?" ("+i.u+" "+i.unit+")":""))+(i.img&&i.img.indexOf(BASEURL)===0?"\n"+i.img:"")}).join("\n");
   var text="طلب جديد "+no+"\n\n"+lines+(dc?"\n\nالاتنين سوا ٢٨٠: خصم "+dc+" جنيه":"")+"\n\nالإجمالي: "+t+" جنيه"+(approx?" (تقريبي)":"")+(asked?" + التصميمات المخصوصة (السعر بنتفق عليه)":"")+"\n\nالاسم: "+n+"\nالتليفون: "+p+"\nالعنوان: "+a+(nt.value.trim()?"\n\nملاحظات / تخصيص: "+nt.value.trim().slice(0,300):"");
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(text);
   if(window.BG_DRY){window.BG_LAST=url}
