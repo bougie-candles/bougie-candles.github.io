@@ -23,8 +23,7 @@ var P={
 "Gift box with tree, snowflake and gingerbread candles":{n:"بوكس جيفت",p:170},
 "White jar candle with dark red snowflake topper":{n:"جار بنجمة ثلج بوردو",p:180,bd:1},
 "Daisy jar candle on Bougie Merry Christmas card":{n:"جار ديزي على كارت",p:170,bd:1},
-"Wavy white candle with pink bows and hearts":{n:"شمعة مموجة بالفيونكات",p:null,bd:3},
-"Pink zigzag candle with a name, hearts and a giraffe":{n:"شمعة زجزاج وردي بالاسم",p:null,bd:3},
+"Wavy white candle with pink bows and hearts":{n:"تصميمات مخصوصة",p:null,bd:3,imgs:["./wavy-bows.jpg?v=1","./zigzag-custom.jpg?v=1","./zigzag-blue.jpg?v=1"]},
 "Pink flower jar candle on Bougie Merry Christmas card":{n:"جار زهرة وردي على كارت",p:200},
 "Gnome and Christmas tree jar candles with lids":{n:"جار جنوم + جار شجرة (الاتنين سوا)",p:280,bd:2}
 };
@@ -50,7 +49,7 @@ function price(it){return (it.from?"تبدأ من ":"")+it.u+" جنيه"}
 function product(alt,src){
  var d=P[alt];sheet.textContent="";
  var x=el("button","sp-x","×");x.onclick=close;sheet.appendChild(x);
- var im=el("img");im.src=src;im.alt=alt;sheet.appendChild(im);
+ if(d.imgs){var st=el("div","sp-strip");d.imgs.forEach(function(u){var i2=el("img");i2.src=u;i2.alt=d.n;st.appendChild(i2)});sheet.appendChild(st)}else{var im=el("img");im.src=src;im.alt=alt;sheet.appendChild(im)}
  sheet.appendChild(el("h3","",d.n));
  var size=d.sizes?0:null,q=1,pr=el("div","sp-price"),tot=el("div","sp-note");
  function cur(){return d.sizes?d.sizes[size][1]:d.p}
@@ -121,8 +120,7 @@ var EXTRA=[["White snowflake shape in a bag","./snowflake-hand.jpg?v=1","Glitter
 ["Daisy jar candle on Bougie Merry Christmas card","./jar-daisy-card-170.jpg?v=1","White jar candle with dark red snowflake topper"],
 ["Pink flower jar candle on Bougie Merry Christmas card","./jar-pink-200.jpg?v=1","Daisy jar candle on Bougie Merry Christmas card"],
 ["Gnome and Christmas tree jar candles with lids","./gnome-tree-jars.jpg?v=1","Pink flower jar candle on Bougie Merry Christmas card"],
-["Wavy white candle with pink bows and hearts","./wavy-bows.jpg?v=1","Gnome and Christmas tree jar candles with lids"],
-["Pink zigzag candle with a name, hearts and a giraffe","./zigzag-custom.jpg?v=1","Wavy white candle with pink bows and hearts"]];
+["Wavy white candle with pink bows and hearts","./wavy-bows.jpg?v=1","Gnome and Christmas tree jar candles with lids"]];
 function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
  var f=document.createElement("figure");f.className="bg-tall";f.setAttribute("data-ex",k);
