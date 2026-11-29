@@ -3,6 +3,7 @@ var BASEURL=new URL("./",document.currentScript?document.currentScript.src:locat
 "use strict";
 var WA="201146485231";
 var P={
+"Bonbon one night stand mini candles on a wooden slice":{n:"Bonbon One Night Stand Mini (بونبون ون نايت ستاند ميني)",p:20,unit:"للقطعة"},
 "Green Christmas tree candle on a wooden slice":{n:"شمعة شجرة خضراء",p:35},
 "Christmas candle set with a tree, golden bells and two bubble candles":{n:"سيت شموع الكريسماس",p:120},
 "Green clover shaped candle with a star":{n:"شمعة كلوفر خضراء بنجمة",p:70},
@@ -137,7 +138,9 @@ var EXTRA=[
 ["Daisy jar candle on Bougie Merry Christmas card","./jar-daisy-card-170.jpg?v=1","White jar candle with dark red snowflake topper"],
 ["Pink flower jar candle on Bougie Merry Christmas card","./jar-pink-200.jpg?v=1","Daisy jar candle on Bougie Merry Christmas card"],
 ["Gnome and Christmas tree jar candles with lids","./gnome-tree-jars.jpg?v=1","Pink flower jar candle on Bougie Merry Christmas card"],
-["Wavy white candle with pink bows and hearts","./wavy-bows.jpg?v=1","Gnome and Christmas tree jar candles with lids"]];
+["Wavy white candle with pink bows and hearts","./wavy-bows.jpg?v=1","Gnome and Christmas tree jar candles with lids"],
+["Bonbon one night stand mini candles on a wooden slice","./bonbon-mini.jpg?v=1","Three candles, a green flower, a pink bubble flower and a teal bubble"],
+];
 function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
  var f=document.createElement("figure");f.className="bg-tall";f.setAttribute("data-ex",k);
