@@ -1,0 +1,21 @@
+/* Cinematic scroll scene: volumetric light, fog, scroll-driven 3D */
+.fxc-lit{position:fixed;inset:0;z-index:2;pointer-events:none;overflow:hidden;mix-blend-mode:screen}
+.fxc-b{position:absolute;top:-10%;height:120%;width:var(--w);left:var(--x);background:linear-gradient(180deg,transparent,var(--c) 35%,var(--c) 65%,transparent);opacity:var(--o);filter:blur(var(--bl));transform:skewX(var(--sk)) translate3d(0,0,0);animation:fxcBeam var(--d) ease-in-out var(--dl) infinite alternate}
+@keyframes fxcBeam{from{transform:skewX(var(--sk)) translate3d(-5vw,0,0);opacity:calc(var(--o)*.35)}to{transform:skewX(var(--sk)) translate3d(5vw,0,0);opacity:var(--o)}}
+.fxc-fog{position:fixed;z-index:1;pointer-events:none;width:90vw;height:70vh;border-radius:50%;background:radial-gradient(closest-side,rgba(255,170,90,.16),transparent);filter:blur(30px);animation:fxcFog 18s ease-in-out infinite alternate;mix-blend-mode:screen}
+@keyframes fxcFog{from{transform:translate3d(-20vw,0,0) scale(1)}to{transform:translate3d(25vw,-8vh,0) scale(1.25)}}
+.fxc-spot{position:fixed;inset:0;z-index:3;pointer-events:none;background:radial-gradient(420px circle at var(--mx,50%) var(--my,30%),rgba(255,220,150,.13),transparent 60%);mix-blend-mode:screen}
+.fx-tilt:not(.fx-on){transform:perspective(900px) rotateX(var(--srx,0deg)) rotateY(var(--sry,0deg)) translate3d(0,0,var(--srz,0px))}
+.bg-hero h1{animation:fxcTitle 1.8s cubic-bezier(.2,.8,.2,1) both,bg-glow 4s ease-in-out 1.8s infinite alternate}
+@keyframes fxcTitle{0%{opacity:0;filter:blur(18px);letter-spacing:.25em;transform:scale(1.25)}60%{opacity:1;filter:blur(2px)}100%{filter:blur(0);letter-spacing:normal;transform:none}}
+.bg-hero p,.bg-hero h1+*{animation:fxcSub 1.4s cubic-bezier(.2,.8,.2,1) .9s both}
+@keyframes fxcSub{from{opacity:0;filter:blur(8px);transform:translate3d(0,24px,0)}}
+.fxc-hero-img{transform-style:preserve-3d;will-change:transform}
+.fxc-cue{position:absolute;left:50%;bottom:2%;margin-left:-60px;width:120px;text-align:center;color:#f3d58a;font-size:13px;letter-spacing:.18em;opacity:.85;transition:opacity .4s;pointer-events:none}
+.fxc-cue i{display:block;width:1px;height:38px;margin:8px auto 0;background:linear-gradient(#f3d58a,transparent);position:relative;overflow:hidden}
+.fxc-cue i:after{content:"";position:absolute;left:-2px;width:5px;height:5px;border-radius:50%;background:#fff3c4;box-shadow:0 0 8px #f3d58a;animation:fxcDot 1.8s ease-in-out infinite}
+@keyframes fxcDot{0%{top:0;opacity:0}30%{opacity:1}100%{top:36px;opacity:0}}
+.fx-pre{filter:blur(8px)}
+.fx-rv{transition-property:opacity,transform,filter!important}
+@media(max-width:700px){.fxc-b:nth-child(n+5){display:none}.fxc-spot{display:none}}
+@media(prefers-reduced-motion:reduce){.fxc-lit,.fxc-fog,.fxc-spot,.fxc-cue{display:none!important}.bg-hero h1,.bg-hero p{animation:none}.fx-tilt:not(.fx-on){transform:none}}
