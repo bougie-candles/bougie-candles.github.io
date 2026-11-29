@@ -1,0 +1,15 @@
+.rv{direction:rtl;max-width:760px;margin:60px auto 90px;padding:0 20px;color:#f6e7dc;font-family:inherit;position:relative;z-index:2}
+.rv-title{font-family:"Playfair Display",serif;font-size:30px;text-align:center;color:#f3d58a;margin:0 0 6px;font-weight:600}
+.rv-avg{text-align:center;color:#d9b25f;letter-spacing:2px;margin-bottom:22px;min-height:20px}
+.rv-list{display:grid;gap:12px}
+.rv-card{background:linear-gradient(180deg,#220b14,#14050a);border:1px solid #d9b25f55;border-radius:18px;padding:14px 16px}
+.rv-h{display:flex;justify-content:space-between;margin-bottom:6px}.rv-n{color:#f3d58a;font-weight:700}.rv-s{color:#d9b25f}
+.rv-t{white-space:pre-wrap;word-break:break-word;line-height:1.7}
+.rv-empty{text-align:center;opacity:.7;padding:14px}
+.rv-form{margin-top:22px;display:grid;gap:10px}
+.rv-in{box-sizing:border-box;width:100%;background:#14050a;border:1px solid #d9b25f66;border-radius:14px;color:#f6e7dc;padding:12px;font:inherit;direction:rtl}
+.rv-stars{display:flex;gap:4px;justify-content:center}.rv-star{background:none;border:0;color:#d9b25f;font-size:28px;cursor:pointer;padding:0 2px}
+.rv-hp{position:absolute;left:-9999px;opacity:0;height:0;width:0}
+.rv-msg{min-height:18px;text-align:center;font-size:14px;color:#f3d58a}
+.rv-go{padding:14px;border-radius:16px;border:0;background:linear-gradient(135deg,#f6dc98,#d9b25f 55%,#b98a35);color:#2a0c12;font:700 16px inherit;font-family:inherit;cursor:pointer}
+.rv-go[disabled]{opacity:.5}
