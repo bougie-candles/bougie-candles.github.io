@@ -11,7 +11,8 @@ var P={
 "Two jar candles with a flower and daisies":{n:"جارات الزهور",p:null},
 "Jar candle topped with a tree shape":{n:"جار الشجرة",p:80,from:true},
 "Basket full of small Christmas shapes":{n:"سلة أشكال صغيرة",p:null},
-"Green and red star and berry shapes on a wood slice":{n:"نجمة وزهرة خضراء",p:120}
+"Green and red star and berry shapes on a wood slice":{n:"نجمة وزهرة خضراء",p:120},
+"White snowflake shape in a bag":{n:"سنو فليك أبيض في كيس",p:45}
 };
 var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
@@ -89,7 +90,12 @@ var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type
   if(!window.BG_DRY)window.open(url,"_blank","noopener")};
  sheet.appendChild(form);open()}
 fab.onclick=cartView;
-function enhance(){
+function addSnow(){var g=document.querySelector(".bg-gal");if(!g||g.querySelector("[data-snow]"))return;
+ var f=document.createElement("figure");f.className="bg-tall";f.setAttribute("data-snow","1");
+ var i=document.createElement("img");i.loading="lazy";i.src="./snowflake-hand.jpg?v=1";i.alt="White snowflake shape in a bag";f.appendChild(i);
+ var ref=[].slice.call(g.querySelectorAll("img")).filter(function(x){return x.alt==="Glittery snowman shape in a bag"})[0];
+ if(ref&&ref.parentNode&&ref.parentNode.parentNode===g)g.insertBefore(f,ref.parentNode.nextSibling);else g.appendChild(f)}
+function enhance(){addSnow();
  var figs=document.querySelectorAll(".bg-gal figure:not([data-sp])");
  [].forEach.call(figs,function(f){var img=f.querySelector("img");if(!img)return;var d=P[img.alt];if(!d)return;
   f.setAttribute("data-sp","1");var b=el("div","sp-badge");
