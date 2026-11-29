@@ -24,6 +24,7 @@ var P={
 "White jar candle with dark red snowflake topper":{n:"جار بنجمة ثلج بوردو",p:180,bd:1},
 "Daisy jar candle on Bougie Merry Christmas card":{n:"جار ديزي على كارت",p:170,bd:1},
 "Wavy white candle with pink bows and hearts":{n:"شمعة مموجة بالفيونكات",p:null,bd:3},
+"Pink zigzag candle with a name, hearts and a giraffe":{n:"شمعة زجزاج وردي بالاسم",p:null,bd:3},
 "Pink flower jar candle on Bougie Merry Christmas card":{n:"جار زهرة وردي على كارت",p:200},
 "Gnome and Christmas tree jar candles with lids":{n:"جار جنوم + جار شجرة (الاتنين سوا)",p:280,bd:2},
 "Gnome and tree jar candles open and closed":{n:"جار جنوم + جار شجرة (الاتنين سوا)",p:280,bd:2}
@@ -122,7 +123,8 @@ var EXTRA=[["White snowflake shape in a bag","./snowflake-hand.jpg?v=1","Glitter
 ["Pink flower jar candle on Bougie Merry Christmas card","./jar-pink-200.jpg?v=1","Daisy jar candle on Bougie Merry Christmas card"],
 ["Gnome and Christmas tree jar candles with lids","./gnome-tree-jars.jpg?v=1","Pink flower jar candle on Bougie Merry Christmas card"],
 ["Gnome and tree jar candles open and closed","./gnome-tree-jars-open.jpg?v=1","Gnome and Christmas tree jar candles with lids"],
-["Wavy white candle with pink bows and hearts","./wavy-bows.jpg?v=1","Gnome and tree jar candles open and closed"]];
+["Wavy white candle with pink bows and hearts","./wavy-bows.jpg?v=1","Gnome and tree jar candles open and closed"],
+["Pink zigzag candle with a name, hearts and a giraffe","./zigzag-custom.jpg?v=1","Wavy white candle with pink bows and hearts"]];
 function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
  var f=document.createElement("figure");f.className="bg-tall";f.setAttribute("data-ex",k);
