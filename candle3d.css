@@ -1,0 +1,9 @@
+.c3-stage{position:relative;margin:10px auto 30px;width:min(1060px,94%);height:clamp(340px,62vh,520px);border-radius:26px;overflow:hidden;border:1px solid rgba(217,178,95,.45);background:radial-gradient(ellipse at 50% 70%,rgba(227,40,58,.28),rgba(20,5,10,.0) 65%),linear-gradient(180deg,#14050a,#240a12);box-shadow:0 30px 70px -20px #000,inset 0 0 60px rgba(0,0,0,.5);z-index:3;touch-action:pan-y}
+.c3-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
+.c3-stage canvas:active{cursor:grabbing}
+.c3-cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;color:#f3d58a;font-size:15px;letter-spacing:.06em;pointer-events:none;text-shadow:0 2px 10px #000}
+.c3-title{position:absolute;left:0;right:0;top:16px;text-align:center;color:#f3d58a;font-size:clamp(22px,4vw,34px);pointer-events:none;text-shadow:0 0 18px rgba(243,213,138,.4)}
+.c3-fb{position:absolute;left:50%;top:52%;width:130px;margin-left:-65px;transform:translateY(-50%);filter:drop-shadow(0 0 24px rgba(243,213,138,.6))}
+.c3-fb svg{width:100%;height:auto;display:block;overflow:visible}
+.c3-fb .fx-fl,.c3-fb .fx-fl2{transform-origin:50% 100%;animation:fxFlame .9s ease-in-out infinite alternate}
+@media(prefers-reduced-motion:reduce){.c3-fb .fx-fl,.c3-fb .fx-fl2{animation:none}}
