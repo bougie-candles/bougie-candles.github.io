@@ -6,9 +6,12 @@ function init(){
  var a=d("div","fd-orn fd-a",cube),b=d("div","fd-orn fd-b");b.appendChild(d("div","fd-ball"));var c=d("div","fd-orn fd-c",cube);
  c.firstChild.style.animationDirection="reverse";
  [a,b,c].forEach(function(x){document.body.appendChild(x)});
- var host=document.querySelector("footer")||document.body;
  var w=d("div","fd-treewrap",'<div class="fd-tree"><span class="fd-star"></span><b class="fd-t3"><i></i><i></i><i></i><i></i></b><b class="fd-t2"><i></i><i></i><i></i><i></i></b><b class="fd-t1"><i></i><i></i><i></i><i></i></b><span class="fd-trunk"></span></div>');
- if(host===document.body)document.body.appendChild(w);else host.insertBefore(w,host.firstChild);
+ var tries=0,iv=setInterval(function(){tries++;
+  var ft=document.querySelector("footer"),el=null;
+  if(ft){var all=ft.querySelectorAll("*");for(var i=0;i<all.length;i++){var e=all[i];if(!e.children.length&&/Light up your moments/.test(e.textContent)){el=e;break}}}
+  if(el){var blk=el;while(blk.parentNode&&blk.parentNode!==ft&&blk.parentNode.children.length<2)blk=blk.parentNode;blk.parentNode.insertBefore(w,blk);clearInterval(iv)}
+  else if(tries>40){(ft||document.body).appendChild(w);clearInterval(iv)}},250);
  if(!rm){snow();flip();tilt()}
 }
 function snow(){

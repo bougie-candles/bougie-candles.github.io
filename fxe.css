@@ -1,0 +1,20 @@
+.fe-card{margin:34px auto;max-width:560px;padding:26px 20px;border:1px solid #d9b25f66;border-radius:22px;background:linear-gradient(160deg,#2a0a14cc,#12060acc);text-align:center;box-shadow:0 20px 50px #000a;position:relative;z-index:4}
+.fe-card h3{margin:0 0 14px;color:#e8c46e;font-size:1.25rem}
+.fe-cd{display:flex;justify-content:center;gap:10px;direction:ltr}
+.fe-cd div{min-width:64px;padding:10px 6px;border-radius:14px;background:#0006;border:1px solid #d9b25f44}
+.fe-cd b{display:block;font-size:1.6rem;color:#fff3d0;font-variant-numeric:tabular-nums}
+.fe-cd small{color:#d9b25f;font-size:.75rem}
+.fe-candle{margin:22px auto 6px;width:34px;height:84px;position:relative;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.fe-candle:before{content:"";position:absolute;left:0;right:0;bottom:0;height:62px;border-radius:6px 6px 4px 4px;background:linear-gradient(90deg,#f6ead0,#fff8e6 40%,#e3d2a8)}
+.fe-wick{position:absolute;left:50%;top:18px;width:2px;height:8px;margin-left:-1px;background:#3a2a1a}
+.fe-flame{position:absolute;left:50%;top:-6px;width:16px;height:30px;margin-left:-8px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(ellipse at 50% 70%,#fff6c8,#ffc94d 45%,#ff8a1f 80%,transparent);filter:blur(.5px);transform-origin:50% 100%;opacity:0;transform:scale(.2);transition:opacity .5s,transform .5s}
+.fe-lit .fe-flame{opacity:1;transform:scale(1);animation:fefl 1.3s ease-in-out infinite}
+.fe-glow{position:absolute;left:50%;top:-30px;width:150px;height:150px;margin-left:-75px;border-radius:50%;background:radial-gradient(#ffcf6a66,transparent 65%);opacity:0;transition:opacity .8s;pointer-events:none}
+.fe-lit .fe-glow{opacity:1}
+.fe-btn{margin-top:8px;padding:10px 22px;border-radius:999px;border:1px solid #d9b25f;background:transparent;color:#e8c46e;font:inherit;cursor:pointer}
+.fe-note{margin-top:10px;color:#f3d98a;min-height:1.3em;font-size:.95rem}
+@keyframes fefl{0%,100%{transform:scale(1,1) rotate(-1.5deg)}50%{transform:scale(.94,1.08) rotate(1.5deg)}}
+.fe-sp{position:fixed;width:8px;height:8px;pointer-events:none;z-index:99;background:#f3d98a;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:fesp .9s ease-out forwards}
+@keyframes fesp{to{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.3) rotate(120deg)}}
+body.fe-warm:after{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;background:radial-gradient(ellipse at 50% 100%,#ff9a3c22,transparent 60%)}
+@media(prefers-reduced-motion:reduce){.fe-lit .fe-flame{animation:none}.fe-sp{display:none}}
