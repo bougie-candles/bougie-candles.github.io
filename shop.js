@@ -3,6 +3,10 @@ var BASEURL=new URL("./",document.currentScript?document.currentScript.src:locat
 "use strict";
 var WA="201146485231";
 var P={
+"Green Christmas tree candle on a wooden slice":{n:"شمعة شجرة خضراء",p:35},
+"Christmas candle set with a tree, golden bells and two bubble candles":{n:"سيت شموع الكريسماس",p:120},
+"Green clover shaped candle with a star":{n:"شمعة كلوفر خضراء بنجمة",p:70},
+"Two star candles, one pink and one coral with green":{n:"شمعتين نجمة",p:120},
 "Gold-rimmed Bougie card with a red bells shape":{n:"كارد الأجراس",p:15},
 "Christmas shapes next to a golden reindeer":{n:"مجموعة أشكال الكريسماس",p:null,disp:1},
 "Gingerbread shape in a bag with a Bougie tag":{n:"جينجر بريد في كيس",p:35},
@@ -112,7 +116,11 @@ var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type
   if(!window.BG_DRY)window.open(url,"_blank","noopener")};
  sheet.appendChild(form);open()}
 fab.onclick=cartView;
-var EXTRA=[["White snowflake shape in a bag","./snowflake-hand.jpg?v=1","Glittery snowman shape in a bag"],
+var EXTRA=[
+["Green Christmas tree candle on a wooden slice","./tree-single.jpg?v=1","Pink flower jar candle on Bougie Merry Christmas card"],
+["Christmas candle set with a tree, golden bells and two bubble candles","./tree-set.jpg?v=1","Green Christmas tree candle on a wooden slice"],
+["Green clover shaped candle with a star","./clover-star.jpg?v=1","Christmas candle set with a tree, golden bells and two bubble candles"],
+["Two star candles, one pink and one coral with green","./star-pair.jpg?v=1","Green clover shaped candle with a star"],["White snowflake shape in a bag","./snowflake-hand.jpg?v=1","Glittery snowman shape in a bag"],
 ["Gingerbread girl shape in a bag with a Bougie tag","./gingerbread-girl.jpg?v=1","Gingerbread shape in a bag with a Bougie tag"],
 ["Green Bougie card with a chocolate snowflake shape","./bg-n01.jpg","Cream Bougie card with a gold-flecked tree shape"],
 ["White Santa hat shape in hand","./santa-hat.jpg?v=1","White snowflake shape in a bag"],
