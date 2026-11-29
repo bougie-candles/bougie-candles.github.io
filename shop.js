@@ -6,13 +6,15 @@ var P={
 "Christmas shapes next to a golden reindeer":{n:"مجموعة أشكال الكريسماس",p:null},
 "Gingerbread shape in a bag with a Bougie tag":{n:"جينجر بريد في كيس",sizes:[["صغير",35],["كبير",45]]},
 "Gift-box shape in a bag with a Bougie tag":{n:"هدية بوكس صغيرة في كيس",p:25},
-"Cream Bougie card with a gold-flecked tree shape":{n:"كارد الشجرة",p:null},
+"Cream Bougie card with a gold-flecked tree shape":{n:"كارد الشجرة",p:15},
 "Glittery snowman shape in a bag":{n:"رجل الثلج الجليتر",p:45},
 "Two jar candles with a flower and daisies":{n:"جارات الزهور",p:null},
 "Jar candle topped with a tree shape":{n:"جار الشجرة",p:80,from:true},
 "Basket full of small Christmas shapes":{n:"سلة أشكال صغيرة",p:null},
 "Green and red star and berry shapes on a wood slice":{n:"نجمة وزهرة خضراء",p:120},
-"White snowflake shape in a bag":{n:"سنو فليك أبيض في كيس",p:45}
+"White snowflake shape in a bag":{n:"سنو فليك أبيض في كيس",p:45},
+"Gingerbread girl shape in a bag with a Bougie tag":{n:"جينجر بريد بنت في كيس",p:45},
+"Green Bougie card with a chocolate snowflake shape":{n:"كارد النجمة الشوكولاتة",p:15}
 };
 var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
@@ -90,11 +92,15 @@ var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type
   if(!window.BG_DRY)window.open(url,"_blank","noopener")};
  sheet.appendChild(form);open()}
 fab.onclick=cartView;
-function addSnow(){var g=document.querySelector(".bg-gal");if(!g||g.querySelector("[data-snow]"))return;
- var f=document.createElement("figure");f.className="bg-tall";f.setAttribute("data-snow","1");
- var i=document.createElement("img");i.loading="lazy";i.src="./snowflake-hand.jpg?v=1";i.alt="White snowflake shape in a bag";f.appendChild(i);
- var ref=[].slice.call(g.querySelectorAll("img")).filter(function(x){return x.alt==="Glittery snowman shape in a bag"})[0];
- if(ref&&ref.parentNode&&ref.parentNode.parentNode===g)g.insertBefore(f,ref.parentNode.nextSibling);else g.appendChild(f)}
+var EXTRA=[["White snowflake shape in a bag","./snowflake-hand.jpg?v=1","Glittery snowman shape in a bag"],
+["Gingerbread girl shape in a bag with a Bougie tag","./gingerbread-girl.jpg?v=1","Gingerbread shape in a bag with a Bougie tag"],
+["Green Bougie card with a chocolate snowflake shape","./bg-n01.jpg","Cream Bougie card with a gold-flecked tree shape"]];
+function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
+ EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
+ var f=document.createElement("figure");f.className="bg-tall";f.setAttribute("data-ex",k);
+ var i=document.createElement("img");i.loading="lazy";i.src=x[1];i.alt=x[0];f.appendChild(i);
+ var ref=[].slice.call(g.querySelectorAll("img")).filter(function(y){return y.alt===x[2]})[0];
+ if(ref&&ref.parentNode&&ref.parentNode.parentNode===g)g.insertBefore(f,ref.parentNode.nextSibling);else g.appendChild(f)})}
 function enhance(){addSnow();
  var figs=document.querySelectorAll(".bg-gal figure:not([data-sp])");
  [].forEach.call(figs,function(f){var img=f.querySelector("img");if(!img)return;var d=P[img.alt];if(!d)return;
