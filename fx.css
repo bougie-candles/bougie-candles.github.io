@@ -1,0 +1,11 @@
+.fx-layer{position:fixed;inset:0;pointer-events:none;z-index:40;overflow:hidden}
+.fx-sp{position:absolute;top:-20px;width:var(--s);height:var(--s);background:radial-gradient(circle,#fff6d0 0,#f3d58a 40%,#d9b25f00 72%);border-radius:50%;opacity:0;animation:fxFall var(--d) linear var(--w) infinite}
+@keyframes fxFall{0%{transform:translate3d(0,0,0) scale(.6);opacity:0}10%{opacity:.9}50%{opacity:.45;transform:translate3d(var(--x),55vh,0) scale(1)}100%{transform:translate3d(calc(var(--x)*-.5),112vh,0) scale(.5);opacity:0}}
+.fx-sleigh{position:absolute;top:9vh;left:0;width:min(230px,52vw);opacity:0;transform:translate3d(110vw,0,0);filter:drop-shadow(0 0 10px #f3d58a88)}
+.fx-sleigh.go{animation:fxFly 11s cubic-bezier(.35,.1,.55,.9) forwards}
+@keyframes fxFly{0%{transform:translate3d(110vw,30px,0) rotate(-4deg);opacity:0}8%{opacity:1}50%{transform:translate3d(35vw,-18px,0) rotate(2deg)}92%{opacity:1}100%{transform:translate3d(-60vw,20px,0) rotate(-3deg);opacity:0}}
+.fx-trail{position:absolute;width:5px;height:5px;border-radius:50%;background:#f3d58a;box-shadow:0 0 8px #f3d58a;animation:fxTrail 1.4s ease-out forwards}
+@keyframes fxTrail{to{transform:translate3d(var(--tx),var(--ty),0) scale(0);opacity:0}}
+.fx-burst{position:fixed;width:6px;height:6px;border-radius:50%;background:#f9e6a8;box-shadow:0 0 10px #f3d58a;z-index:90;pointer-events:none;animation:fxBurst .9s cubic-bezier(.1,.7,.3,1) forwards}
+@keyframes fxBurst{to{transform:translate3d(var(--tx),var(--ty),0) scale(0);opacity:0}}
+@media(prefers-reduced-motion:reduce){.fx-layer,.fx-burst{display:none!important}}

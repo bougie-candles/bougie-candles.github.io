@@ -1,0 +1,97 @@
+(function(){
+"use strict";
+var ORDER_ENDPOINT=""; /* empty = order sending disabled until set up */
+var P={
+"Gold-rimmed Bougie card with a red bells shape":{n:"كارد الأجراس",p:15},
+"Christmas shapes next to a golden reindeer":{n:"مجموعة أشكال الكريسماس",p:null},
+"Gingerbread shape in a bag with a Bougie tag":{n:"جينجر بريد في كيس",sizes:[["صغير",35],["كبير",45]]},
+"Gift-box shape in a bag with a Bougie tag":{n:"هدية بوكس صغيرة في كيس",p:25},
+"Cream Bougie card with a gold-flecked tree shape":{n:"كارد الشجرة",p:null},
+"Glittery snowman shape in a bag":{n:"رجل الثلج الجليتر",p:45},
+"Two jar candles with a flower and daisies":{n:"جارات الزهور",p:null},
+"Jar candle topped with a tree shape":{n:"جار الشجرة",p:80,from:true},
+"Basket full of small Christmas shapes":{n:"سلة أشكال صغيرة",p:null},
+"Green and red star and berry shapes on a wood slice":{n:"نجمة وزهرة خضراء",p:120}
+};
+var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
+function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function ar(n){return String(n)}
+var fab=el("button","sp-fab");fab.setAttribute("aria-label","السلة");
+var fabN=el("span","",0);fab.appendChild(el("b","","السلة"));fab.appendChild(fabN);
+var ov=el("div","sp-ov"),sheet=el("div","sp-sheet");ov.appendChild(sheet);
+var toast=el("div","sp-toast");
+function mount(){document.body.appendChild(fab);document.body.appendChild(ov);document.body.appendChild(toast)}
+function say(t){toast.textContent=t;toast.classList.add("on");setTimeout(function(){toast.classList.remove("on")},1800)}
+function close(){ov.classList.remove("on");document.documentElement.style.overflow=""}
+function open(){ov.classList.add("on");document.documentElement.style.overflow="hidden"}
+ov.addEventListener("click",function(e){if(e.target===ov)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
+function count(){return cart.reduce(function(a,i){return a+i.q},0)}
+function upd(){var c=count();fabN.textContent=c;fab.classList.toggle("on",c>0)}
+function price(it){return (it.from?"تبدأ من ":"")+it.u+" جنيه"}
+function product(alt,src){
+ var d=P[alt];sheet.textContent="";
+ var x=el("button","sp-x","×");x.onclick=close;sheet.appendChild(x);
+ var im=el("img");im.src=src;im.alt=alt;sheet.appendChild(im);
+ sheet.appendChild(el("h3","",d.n));
+ var size=d.sizes?0:null,q=1,pr=el("div","sp-price"),tot=el("div","sp-note");
+ function cur(){return d.sizes?d.sizes[size][1]:d.p}
+ function draw(){var u=cur();if(u==null){pr.textContent="السعر عند الطلب";tot.textContent="";return}
+  pr.textContent="";pr.appendChild(document.createTextNode((d.from?"تبدأ من ":"")+u+" جنيه"));
+  tot.textContent="الإجمالي: "+(u*q)+" جنيه"+(d.from?" (تقريبي)":"")}
+ sheet.appendChild(pr);
+ if(d.sizes){var sz=el("div","sp-sizes");d.sizes.forEach(function(s,i){var b=el("button",i===0?"sel":"",s[0]+" · "+s[1]+" جنيه");b.onclick=function(){size=i;[].forEach.call(sz.children,function(c){c.classList.remove("sel")});b.classList.add("sel");draw()};sz.appendChild(b)});sheet.appendChild(sz)}
+ var row=el("div","sp-row");row.appendChild(el("span","","الكمية"));
+ var qb=el("div","sp-qty"),m=el("button","","−"),pl=el("button","","+"),qs=el("span","",1);
+ m.onclick=function(){if(q>1){q--;qs.textContent=q;draw()}};pl.onclick=function(){if(q<20){q++;qs.textContent=q;draw()}};
+ qb.appendChild(pl);qb.appendChild(qs);qb.appendChild(m);row.appendChild(qb);sheet.appendChild(row);sheet.appendChild(tot);
+ var add=el("button","sp-btn",cur()==null&&!d.sizes?"السعر عند الطلب":"أضف للسلة");
+ if(d.p==null&&!d.sizes){add.disabled=true;sheet.appendChild(el("div","sp-note","السعر هيتحدد قريبًا، تقدر تسأل عنه."))}
+ add.onclick=function(){var u=cur();if(u==null)return;var key=alt+"|"+(d.sizes?d.sizes[size][0]:"");
+  var f=cart.filter(function(i){return i.k===key})[0];
+  if(f)f.q=Math.min(20,f.q+q);else cart.push({k:key,n:d.n,s:d.sizes?d.sizes[size][0]:"",u:u,q:q,from:!!d.from,img:src});
+  save();say("تمت الإضافة للسلة");if(window.bgBurst)window.bgBurst(add);close()};
+ sheet.appendChild(add);draw();open()}
+function cartView(){
+ sheet.textContent="";var x=el("button","sp-x","×");x.onclick=close;sheet.appendChild(x);
+ sheet.appendChild(el("h3","","السلة"));sheet.lastChild.style.marginTop="38px";
+ if(!cart.length){sheet.appendChild(el("div","sp-note","السلة فاضية."));open();return}
+ var t=0,approx=false;
+ cart.forEach(function(it,idx){
+  t+=it.u*it.q;if(it.from)approx=true;
+  var r=el("div","sp-item");var im=el("img");im.src=it.img;im.alt="";r.appendChild(im);
+  var d=el("div");d.appendChild(el("div","",it.n+(it.s?" ("+it.s+")":"")));d.appendChild(el("div","sp-note",(it.from?"تبدأ من ":"")+it.u+" جنيه"));
+  var rm=el("button","sp-rm","إزالة");rm.onclick=function(){cart.splice(idx,1);save();cartView()};d.appendChild(rm);r.appendChild(d);
+  var qb=el("div","sp-qty"),m=el("button","","−"),pl=el("button","","+"),qs=el("span","",it.q);
+  m.onclick=function(){if(it.q>1){it.q--;save();cartView()}};pl.onclick=function(){if(it.q<20){it.q++;save();cartView()}};
+  qb.appendChild(pl);qb.appendChild(qs);qb.appendChild(m);r.appendChild(qb);sheet.appendChild(r)});
+ var tt=el("div","sp-total");tt.appendChild(el("span","","الإجمالي"));tt.appendChild(el("span","",t+" جنيه"+(approx?" (تقريبي)":"")));sheet.appendChild(tt);
+ var form=el("form");form.noValidate=true;
+ function fld(lab,name,type,area){form.appendChild(el("label","sp-f",lab));var i=area?el("textarea","sp-in"):el("input","sp-in");if(!area)i.type=type;i.name=name;i.maxLength=area?300:80;if(area)i.rows=2;if(name==="phone"){i.inputMode="tel";i.maxLength=15}form.appendChild(i);return i}
+ var nm=fld("الاسم","name","text"),ph=fld("رقم التليفون","phone","tel"),ad=fld("العنوان","address","text",true);
+ var hp=el("input","sp-hp");hp.name="website";hp.tabIndex=-1;hp.autocomplete="off";form.appendChild(hp);
+ var msg=el("div","sp-note");form.appendChild(msg);
+ var go=el("button","sp-btn",ORDER_ENDPOINT?"أرسل الطلب":"استقبال الطلبات هيتفعل قريبًا");go.type="submit";go.disabled=!ORDER_ENDPOINT;form.appendChild(go);
+ form.onsubmit=function(e){e.preventDefault();if(!ORDER_ENDPOINT||hp.value)return;
+  var n=nm.value.trim(),p=ph.value.replace(/\s/g,""),a=ad.value.trim();
+  if(n.length<2||!/^[0-9+]{8,15}$/.test(p)||a.length<6){msg.textContent="من فضلك اكتب الاسم ورقم التليفون والعنوان صح.";return}
+  go.disabled=true;
+  var last=+localStorage.getItem("bglast")||0;if(Date.now()-last<30000){msg.textContent="استنى شوية وحاول تاني.";go.disabled=false;return}
+  var lines=cart.map(function(i){return i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+" = "+(i.u*i.q)+" جنيه"}).join("\n");
+  var body=new URLSearchParams({name:n,phone:p,address:a,order:lines,total:t+" جنيه"});
+  fetch(ORDER_ENDPOINT,{method:"POST",body:body}).then(function(r){return r.text()}).then(function(){localStorage.setItem("bglast",String(Date.now()));cart=[];save();sheet.textContent="";var x2=el("button","sp-x","×");x2.onclick=close;sheet.appendChild(x2);var h=el("h3","","تم استلام طلبك");h.style.marginTop="38px";sheet.appendChild(h);sheet.appendChild(el("div","sp-note","هنتواصل معاك قريب."))}).catch(function(){msg.textContent="حصلت مشكلة، حاول تاني.";go.disabled=false})};
+ sheet.appendChild(form);open()}
+fab.onclick=cartView;
+function enhance(){
+ var figs=document.querySelectorAll(".bg-gal figure:not([data-sp])");
+ [].forEach.call(figs,function(f){var img=f.querySelector("img");if(!img)return;var d=P[img.alt];if(!d)return;
+  f.setAttribute("data-sp","1");var b=el("div","sp-badge");
+  var u=d.sizes?d.sizes[0][1]:d.p;
+  if(u==null){b.className+=" ask";b.textContent="السعر عند الطلب"}
+  else{if(d.sizes||d.from)b.appendChild(el("i","","من"));b.appendChild(el("b","",u));b.appendChild(el("small","","جنيه"))}
+  f.appendChild(b);f.tabIndex=0;f.setAttribute("role","button");
+  var go=function(){product(img.alt,img.currentSrc||img.src)};f.addEventListener("click",go);f.addEventListener("keydown",function(e){if(e.key==="Enter")go()})})}
+function init(){mount();upd();enhance();new MutationObserver(enhance).observe(document.body,{childList:true,subtree:true})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);else init();
+})();
