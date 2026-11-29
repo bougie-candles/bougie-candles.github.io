@@ -1,6 +1,6 @@
 (function(){
 "use strict";
-var ORDER_ENDPOINT=""; /* empty = order sending disabled until set up */
+var WA="201146485231";
 var P={
 "Gold-rimmed Bougie card with a red bells shape":{n:"كارد الأجراس",p:15},
 "Christmas shapes next to a golden reindeer":{n:"مجموعة أشكال الكريسماس",p:null},
@@ -72,15 +72,21 @@ function cartView(){
  var nm=fld("الاسم","name","text"),ph=fld("رقم التليفون","phone","tel"),ad=fld("العنوان","address","text",true);
  var hp=el("input","sp-hp");hp.name="website";hp.tabIndex=-1;hp.autocomplete="off";form.appendChild(hp);
  var msg=el("div","sp-note");form.appendChild(msg);
- var go=el("button","sp-btn",ORDER_ENDPOINT?"أرسل الطلب":"استقبال الطلبات هيتفعل قريبًا");go.type="submit";go.disabled=!ORDER_ENDPOINT;form.appendChild(go);
- form.onsubmit=function(e){e.preventDefault();if(!ORDER_ENDPOINT||hp.value)return;
+var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type="submit";form.appendChild(go);
+ form.onsubmit=function(e){e.preventDefault();if(hp.value)return;
   var n=nm.value.trim(),p=ph.value.replace(/\s/g,""),a=ad.value.trim();
   if(n.length<2||!/^[0-9+]{8,15}$/.test(p)||a.length<6){msg.textContent="من فضلك اكتب الاسم ورقم التليفون والعنوان صح.";return}
-  go.disabled=true;
-  var last=+localStorage.getItem("bglast")||0;if(Date.now()-last<30000){msg.textContent="استنى شوية وحاول تاني.";go.disabled=false;return}
-  var lines=cart.map(function(i){return i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+" = "+(i.u*i.q)+" جنيه"}).join("\n");
-  var body=new URLSearchParams({name:n,phone:p,address:a,order:lines,total:t+" جنيه"});
-  fetch(ORDER_ENDPOINT,{method:"POST",body:body}).then(function(r){return r.text()}).then(function(){localStorage.setItem("bglast",String(Date.now()));cart=[];save();sheet.textContent="";var x2=el("button","sp-x","×");x2.onclick=close;sheet.appendChild(x2);var h=el("h3","","تم استلام طلبك");h.style.marginTop="38px";sheet.appendChild(h);sheet.appendChild(el("div","sp-note","هنتواصل معاك قريب."))}).catch(function(){msg.textContent="حصلت مشكلة، حاول تاني.";go.disabled=false})};
+  var no="BG-"+Math.floor(1000+Math.random()*9000);
+  var lines=cart.map(function(i){return "• "+i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+" = "+(i.u*i.q)+" جنيه"}).join("\n");
+  var text="طلب جديد "+no+"\n\n"+lines+"\n\nالإجمالي: "+t+" جنيه"+(approx?" (تقريبي)":"")+"\n\nالاسم: "+n+"\nالتليفون: "+p+"\nالعنوان: "+a;
+  var url="https://wa.me/"+WA+"?text="+encodeURIComponent(text);
+  if(window.BG_DRY){window.BG_LAST=url}
+  cart=[];save();sheet.textContent="";var x2=el("button","sp-x","×");x2.onclick=close;sheet.appendChild(x2);
+  var h=el("h3","","طلبك جاهز");h.style.marginTop="38px";sheet.appendChild(h);
+  sheet.appendChild(el("div","sp-total",no));
+  sheet.appendChild(el("div","sp-note","اضغط الزرار لإرسال الطلب على واتساب. الطلب مش بيتبعت إلا لما تضغط إرسال هناك."));
+  var wa=el("a","sp-btn","افتح واتساب وابعت الطلب");wa.href=url;wa.target="_blank";wa.rel="noopener";wa.style.textAlign="center";wa.style.display="block";wa.style.textDecoration="none";sheet.appendChild(wa);
+  if(!window.BG_DRY)window.open(url,"_blank","noopener")};
  sheet.appendChild(form);open()}
 fab.onclick=cartView;
 function enhance(){
