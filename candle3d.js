@@ -10,8 +10,8 @@ function mount(){
  if(stage&&document.body.contains(stage))return;
  var h=document.querySelector(".bg-hero");if(!h||!h.parentNode)return;
  stage=el("section","c3-stage");stage.setAttribute("aria-label","شمعة بوجي");
- var t=el("div","c3-title","شمعة بوجي");stage.appendChild(t);
- var cap=el("div","c3-cap","");stage.appendChild(cap);
+ var t=el("div","c3-title");t.textContent="شمعة بوجي";stage.appendChild(t);
+ var cap=el("div","c3-cap");stage.appendChild(cap);
  h.parentNode.insertBefore(stage,h.nextSibling);
  if(rm||lowEnd||!webgl()){fallback(cap);return}
  cap.textContent="اسحب بإصبعك أو الماوس لتدوير الشمعة";
