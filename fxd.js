@@ -10,7 +10,7 @@ function init(){
  var tries=0,iv=setInterval(function(){tries++;
   var ft=document.querySelector("footer"),el=null;
   if(ft){var all=ft.querySelectorAll("*");for(var i=0;i<all.length;i++){var e=all[i];if(!e.children.length&&/Light up your moments/.test(e.textContent)){el=e;break}}}
-  if(el){var blk=el;while(blk.parentNode&&blk.parentNode!==ft&&blk.parentNode.children.length<2)blk=blk.parentNode;blk.parentNode.insertBefore(w,blk);clearInterval(iv)}
+  if(ft){ft.parentNode.insertBefore(w,ft);clearInterval(iv)}
   else if(tries>40){(ft||document.body).appendChild(w);clearInterval(iv)}},250);
  if(!rm){snow();flip();tilt()}
 }
