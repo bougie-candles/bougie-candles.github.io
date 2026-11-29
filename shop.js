@@ -17,7 +17,7 @@ var P={
 "Green Bougie card with a chocolate snowflake shape":{n:"كارد النجمة الشوكولاتة",p:15},
 "White Santa hat shape in hand":{n:"سانتا هات أبيض",p:45},
 "Santa face shape in hand":{n:"وش سانتا",p:40},
-"Purple and white star candle with a dome candle":{n:"النجمة والقبة (الاتنين سوا)",p:60},
+"Purple and white star candle with a dome candle":{n:"النجمة والقبة",p:60},
 "Red Santa hat candle in a bag":{n:"سانتا هات أحمر في كيس",p:45},
 "Santa face candle on a Bougie card":{n:"وش سانتا بالكارت",p:40},
 "Gift box with tree, snowflake and gingerbread candles":{n:"بوكس جيفت",p:170},
@@ -42,7 +42,7 @@ function open(){ov.classList.add("on");document.documentElement.style.overflow="
 ov.addEventListener("click",function(e){if(e.target===ov)close()});
 document.addEventListener("keydown",function(e){if(e.key==="Escape")close()});
 var BA="جار بنجمة ثلج بوردو",BB="جار ديزي على كارت";
-function disc(){var a=0,b=0;cart.forEach(function(i){if(i.n===BA)a+=i.q;if(i.n===BB)b+=i.q});return Math.min(a,b)*70}
+function disc(){return 0}
 function count(){return cart.reduce(function(a,i){return a+i.q},0)}
 function upd(){var c=count();fabN.textContent=c;fab.classList.toggle("on",c>0)}
 function price(it){return (it.from?"تبدأ من ":"")+it.u+" جنيه"}
