@@ -77,7 +77,7 @@ var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type
   var n=nm.value.trim(),p=ph.value.replace(/\s/g,""),a=ad.value.trim();
   if(n.length<2||!/^[0-9+]{8,15}$/.test(p)||a.length<6){msg.textContent="من فضلك اكتب الاسم ورقم التليفون والعنوان صح.";return}
   var no="BG-"+Math.floor(1000+Math.random()*9000);
-  var lines=cart.map(function(i){return "• "+i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+" = "+(i.u*i.q)+" جنيه"}).join("\n");
+  var lines=cart.map(function(i){return "• "+i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+" = "+(i.u*i.q)+" جنيه"+(i.img&&/^https:\/\/yassabadr4\.github\.io\//.test(i.img)?"\n"+i.img:"")}).join("\n");
   var text="طلب جديد "+no+"\n\n"+lines+"\n\nالإجمالي: "+t+" جنيه"+(approx?" (تقريبي)":"")+"\n\nالاسم: "+n+"\nالتليفون: "+p+"\nالعنوان: "+a;
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(text);
   if(window.BG_DRY){window.BG_LAST=url}
