@@ -16,4 +16,14 @@
 .ff-faq details[open] summary:after{content:"−"}
 .ff-faq details p{margin:0;padding:0 16px 16px;line-height:1.8}
 @media(max-width:700px){.ff-steps{grid-template-columns:1fr}}
-.ff-ig{display:block;margin:18px auto 0;width:max-content;max-width:100%;padding:11px 22px;border-radius:999px;border:1px solid #d9b25faa;color:#f3d58a;text-decoration:none;font-weight:600;text-align:center;direction:rtl}
+.ff-ig{display:flex;align-items:center;justify-content:center;gap:14px;margin:22px auto 0;width:max-content;max-width:100%;padding:12px 24px 12px 20px;border-radius:999px;border:1px solid #e8c97a;background:linear-gradient(135deg,#2a0c14ee,#12060aee);color:#f3d58a;text-decoration:none;direction:rtl;position:relative;overflow:hidden;box-shadow:0 8px 26px #0008,0 0 0 1px #ffffff10 inset,0 0 22px #d9b25f33;transition:transform .25s,box-shadow .25s;animation:ffigGlow 3.2s ease-in-out infinite}
+.ff-ig::after{content:"";position:absolute;top:0;bottom:0;width:40%;left:-60%;background:linear-gradient(100deg,transparent,#f3d58a40,transparent);transform:skewX(-20deg);animation:ffigShine 4.5s ease-in-out infinite}
+.ff-ig:hover,.ff-ig:active{transform:translateY(-2px) scale(1.03);box-shadow:0 12px 32px #000a,0 0 30px #d9b25f66}
+.ff-ig-i{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#f6dc98,#d9b25f 55%,#b98a35);color:#2a0c12;flex:none}
+.ff-ig-i svg{width:24px;height:24px}
+.ff-ig-t{display:flex;flex-direction:column;gap:3px;text-align:right;line-height:1.1}
+.ff-ig-t small{font-size:12px;color:#dbbdb2;font-weight:500}
+.ff-ig-t b{font-size:16px;letter-spacing:.3px;font-family:"Playfair Display",Georgia,serif;direction:ltr;text-align:right}
+@keyframes ffigGlow{0%,100%{box-shadow:0 8px 26px #0008,0 0 0 1px #ffffff10 inset,0 0 18px #d9b25f26}50%{box-shadow:0 8px 26px #0008,0 0 0 1px #ffffff10 inset,0 0 30px #d9b25f55}}
+@keyframes ffigShine{0%,60%{left:-60%}100%{left:130%}}
+@media (prefers-reduced-motion:reduce){.ff-ig,.ff-ig::after{animation:none}}

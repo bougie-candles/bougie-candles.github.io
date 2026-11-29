@@ -11,6 +11,6 @@ function build(){
  '<details><summary>أطلب إزاي؟</summary><p>افتح المنتج، اختار الكمية وضيفه للسلة. بعد ما تخلص اضغط "افتح واتساب" وابعت الرسالة الجاهزة. الطلب مش بيتبعت إلا لما تبعته انت.</p></details>'+
  '<details><summary>التوصيل والدفع؟</summary><p>التوصيل والدفع بنتفق عليهم على الواتساب.</p></details>'+
  '<details><summary>عايز حاجة مش موجودة على الموقع؟</summary><p>ابعتلنا على الواتساب واحنا نرد عليك.</p></details>';
- var ig=d("a","ff-ig","تابعنا على إنستجرام @bougie_candles_mea");ig.href="https://www.instagram.com/bougie_candles_mea";ig.target="_blank";ig.rel="noopener";f.appendChild(ig);anchor.parentNode.insertBefore(f,anchor);return true}
+ var ig=d("a","ff-ig",'<span class="ff-ig-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg></span><span class="ff-ig-t"><small>تابعنا على إنستجرام</small><b>@bougie_candles_mea</b></span>');ig.setAttribute("aria-label","تابعنا على إنستجرام");ig.href="https://www.instagram.com/bougie_candles_mea";ig.target="_blank";ig.rel="noopener";f.appendChild(ig);anchor.parentNode.insertBefore(f,anchor);return true}
 var iv=setInterval(function(){if(build())clearInterval(iv)},400);setTimeout(function(){clearInterval(iv)},15000);
 })();
