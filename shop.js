@@ -68,22 +68,26 @@ function product(alt,src){
   var f=cart.filter(function(i){return i.k===key})[0];
   if(f)f.q=Math.min(20,f.q+q);else cart.push({k:key,n:d.n,s:d.sizes?d.sizes[size][0]:"",u:u,q:q,from:!!d.from,img:src});
   save();say("تمت الإضافة للسلة");if(window.bgBurst)window.bgBurst(add);close()};
+ if(d.bd===3){add.disabled=false;add.textContent="اطلب تصميم مخصوص";add.onclick=function(){var key=alt+"|ask";var f=cart.filter(function(i){return i.k===key})[0];if(f)f.q=Math.min(20,f.q+q);else cart.push({k:key,n:d.n,s:"",u:0,q:q,from:false,ask:true,img:d.imgs[0].replace("./","https://yassabadr4.github.io/bougie-christmas/")});save();cartView()};
+  var nn=sheet.querySelector(".sp-note:last-of-type");[].forEach.call(sheet.querySelectorAll(".sp-note"),function(n){if(/هيتحدد/.test(n.textContent))n.remove()});
+  sheet.appendChild(add);
+  var wb=el("a","sp-btn sp-btn2","اسأل عن السعر على واتساب");wb.href="https://wa.me/"+WA+"?text="+encodeURIComponent("أهلاً Bougie، عايز/ة أسأل عن سعر تصميم مخصوص.");wb.target="_blank";wb.rel="noopener";sheet.appendChild(wb);draw();open();return}
  sheet.appendChild(add);draw();open()}
 function cartView(){
  sheet.textContent="";var x=el("button","sp-x","×");x.onclick=close;sheet.appendChild(x);
  sheet.appendChild(el("h3","","السلة"));sheet.lastChild.style.marginTop="38px";
  if(!cart.length){sheet.appendChild(el("div","sp-note","السلة فاضية."));open();return}
- var t=0,approx=false;
+ var t=0,approx=false,asked=false;
  cart.forEach(function(it,idx){
-  t+=it.u*it.q;if(it.from)approx=true;
+  t+=it.u*it.q;if(it.from)approx=true;if(it.ask)asked=true;
   var r=el("div","sp-item");var im=el("img");im.src=it.img;im.alt="";r.appendChild(im);
-  var d=el("div");d.appendChild(el("div","",it.n+(it.s?" ("+it.s+")":"")));d.appendChild(el("div","sp-note",(it.from?"تبدأ من ":"")+it.u+" جنيه"));
+  var d=el("div");d.appendChild(el("div","",it.n+(it.s?" ("+it.s+")":"")));d.appendChild(el("div","sp-note",it.ask?"السعر بنتفق عليه على الواتساب":(it.from?"تبدأ من ":"")+it.u+" جنيه"));
   var rm=el("button","sp-rm","إزالة");rm.onclick=function(){cart.splice(idx,1);save();cartView()};d.appendChild(rm);r.appendChild(d);
   var qb=el("div","sp-qty"),m=el("button","","−"),pl=el("button","","+"),qs=el("span","",it.q);
   m.onclick=function(){if(it.q>1){it.q--;save();cartView()}};pl.onclick=function(){if(it.q<20){it.q++;save();cartView()}};
   qb.appendChild(pl);qb.appendChild(qs);qb.appendChild(m);r.appendChild(qb);sheet.appendChild(r)});
  var dc=disc();if(dc){var dr=el("div","sp-total");dr.appendChild(el("span","","الاتنين سوا ٢٨٠ (خصم)"));dr.appendChild(el("span","","-"+dc+" جنيه"));sheet.appendChild(dr);t-=dc}
- var tt=el("div","sp-total");tt.appendChild(el("span","","الإجمالي"));tt.appendChild(el("span","",t+" جنيه"+(approx?" (تقريبي)":"")));sheet.appendChild(tt);
+ var tt=el("div","sp-total");tt.appendChild(el("span","","الإجمالي"));tt.appendChild(el("span","",t+" جنيه"+(approx?" (تقريبي)":"")+(asked?" + التصميمات المخصوصة":"")));sheet.appendChild(tt);
  var form=el("form");form.noValidate=true;
  function fld(lab,name,type,area){form.appendChild(el("label","sp-f",lab));var i=area?el("textarea","sp-in"):el("input","sp-in");if(!area)i.type=type;i.name=name;i.maxLength=area?300:80;if(area)i.rows=2;if(name==="phone"){i.inputMode="tel";i.maxLength=15}form.appendChild(i);return i}
  var nm=fld("الاسم","name","text"),ph=fld("رقم التليفون","phone","tel"),ad=fld("العنوان","address","text",true);
@@ -95,8 +99,8 @@ var go=el("button","sp-btn","إرسال الطلب على واتساب");go.type
   var n=nm.value.trim(),p=ph.value.replace(/\s/g,""),a=ad.value.trim();
   if(n.length<2||!/^[0-9+]{8,15}$/.test(p)||a.length<6){msg.textContent="من فضلك اكتب الاسم ورقم التليفون والعنوان صح.";return}
   var no="BG-"+Math.floor(1000+Math.random()*9000);
-  var lines=cart.map(function(i){return "• "+i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+" = "+(i.u*i.q)+" جنيه"+(i.img&&/^https:\/\/yassabadr4\.github\.io\//.test(i.img)?"\n"+i.img:"")}).join("\n");
-  var text="طلب جديد "+no+"\n\n"+lines+(dc?"\n\nالاتنين سوا ٢٨٠: خصم "+dc+" جنيه":"")+"\n\nالإجمالي: "+t+" جنيه"+(approx?" (تقريبي)":"")+"\n\nالاسم: "+n+"\nالتليفون: "+p+"\nالعنوان: "+a+(nt.value.trim()?"\n\nملاحظات / تخصيص: "+nt.value.trim().slice(0,300):"");
+  var lines=cart.map(function(i){return "• "+i.q+" × "+i.n+(i.s?" ("+i.s+")":"")+(i.ask?" (السعر بنتفق عليه)":" = "+(i.u*i.q)+" جنيه")+(i.img&&/^https:\/\/yassabadr4\.github\.io\//.test(i.img)?"\n"+i.img:"")}).join("\n");
+  var text="طلب جديد "+no+"\n\n"+lines+(dc?"\n\nالاتنين سوا ٢٨٠: خصم "+dc+" جنيه":"")+"\n\nالإجمالي: "+t+" جنيه"+(approx?" (تقريبي)":"")+(asked?" + التصميمات المخصوصة (السعر بنتفق عليه)":"")+"\n\nالاسم: "+n+"\nالتليفون: "+p+"\nالعنوان: "+a+(nt.value.trim()?"\n\nملاحظات / تخصيص: "+nt.value.trim().slice(0,300):"");
   var url="https://wa.me/"+WA+"?text="+encodeURIComponent(text);
   if(window.BG_DRY){window.BG_LAST=url}
   cart=[];save();sheet.textContent="";var x2=el("button","sp-x","×");x2.onclick=close;sheet.appendChild(x2);
