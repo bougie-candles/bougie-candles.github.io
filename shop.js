@@ -7,7 +7,7 @@ var P={
 "Green Christmas tree candle on a wooden slice":{n:"شمعة شجرة خضراء",p:35},
 "Christmas candle set with a tree, golden bells and two bubble candles":{n:"سيت شموع الكريسماس",p:120},
 "Green clover shaped candle with a star":{n:"شمعة كلوفر خضراء بنجمة",p:70},
-"Two star candles, one pink and one coral with green":{n:"شمعتين نجمة",p:120},
+"Two star candles, one pink and one coral with green":{n:"شموع نجمة",p:120},
 "Santa candle card customized with a baby photo":{n:"Customized with your baby's photo (تخصيص بصورة بيبي)",p:25},
 "Three candles, a green flower, a pink bubble flower and a teal bubble":{n:"سيت ٣ شموع",p:120},
 "Gold-rimmed Bougie card with a red bells shape":{n:"كارد الأجراس",p:15},
