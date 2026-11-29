@@ -20,7 +20,9 @@ var P={
 "Purple and white star candle with a dome candle":{n:"نجمة ودوم بنفسجي",p:60},
 "Red Santa hat candle in a bag":{n:"سانتا هات أحمر في كيس",p:45},
 "Santa face candle on a Bougie card":{n:"وش سانتا بالكارت",p:40},
-"Gift box with tree, snowflake and gingerbread candles":{n:"بوكس جيفت",p:170}
+"Gift box with tree, snowflake and gingerbread candles":{n:"بوكس جيفت",p:170},
+"White jar candle with dark red snowflake topper":{n:"جار بنجمة ثلج بوردو",p:180},
+"Daisy jar candle on Bougie Merry Christmas card":{n:"جار ديزي على كارت",p:170}
 };
 var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
@@ -106,7 +108,9 @@ var EXTRA=[["White snowflake shape in a bag","./snowflake-hand.jpg?v=1","Glitter
 ["Purple and white star candle with a dome candle","./purple-star.jpg?v=1","Santa face shape in hand"],
 ["Red Santa hat candle in a bag","./santa-hat-red.jpg?v=1","Purple and white star candle with a dome candle"],
 ["Santa face candle on a Bougie card","./santa-face-card.jpg?v=1","Red Santa hat candle in a bag"],
-["Gift box with tree, snowflake and gingerbread candles","./gift-box-170.jpg?v=1","Santa face candle on a Bougie card"]];
+["Gift box with tree, snowflake and gingerbread candles","./gift-box-170.jpg?v=1","Santa face candle on a Bougie card"],
+["White jar candle with dark red snowflake topper","./jar-snowflake-180.jpg?v=1","Gift box with tree, snowflake and gingerbread candles"],
+["Daisy jar candle on Bougie Merry Christmas card","./jar-daisy-card-170.jpg?v=1","White jar candle with dark red snowflake topper"]];
 function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
  var f=document.createElement("figure");f.className="bg-tall";f.setAttribute("data-ex",k);
