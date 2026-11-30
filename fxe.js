@@ -13,7 +13,7 @@ function build(){
  function tog(){var on=can.classList.toggle("fe-lit");document.body.classList.toggle("fe-warm",on);
   btn.textContent=on?"طفّي الشمعة":"اشعل شمعة";note.textContent=on?"نوّرت يا قمر ✨ كل سنة وانت طيب":""}
  can.onclick=btn.onclick=tog;can.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();tog()}};
- function tick(){var n=new Date(),y=n.getFullYear(),t=new Date(y,11,25,0,0,0);if(n>t)t=new Date(y+1,11,25);
+ function tick(){var n=new Date(),y=n.getFullYear(),t=new Date(y,11,31,0,0,0);if(n>t)t=new Date(y+1,11,31);
   var s=Math.floor((t-n)/1000);c.querySelector("#fe-d").textContent=ar(Math.floor(s/86400));c.querySelector("#fe-h").textContent=ar(Math.floor(s%86400/3600));c.querySelector("#fe-m").textContent=ar(Math.floor(s%3600/60));c.querySelector("#fe-s").textContent=ar(s%60)}
  tick();setInterval(function(){if(!document.hidden)tick()},1000);return true}
 var iv=setInterval(function(){if(build())clearInterval(iv)},400);setTimeout(function(){clearInterval(iv)},15000);
