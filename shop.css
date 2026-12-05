@@ -58,3 +58,9 @@
 .sp-badge b{color:#fff!important;font-weight:800!important;text-shadow:0 1px 2px #0006!important}
 .sp-badge small,.sp-badge i{color:#fff!important;font-weight:700!important}
 .sp-badge.ask{background:linear-gradient(160deg,#cf1b33,#8f0f22)!important;color:#fff!important;border:1px solid #ffffff66!important}
+
+/*full-img*/
+.bg-gal{grid-auto-rows:auto;align-items:start}
+.bg-gal figure{grid-row:auto}
+.bg-gal img{height:auto;object-fit:contain}
+.sp-sheet img{object-fit:contain}
