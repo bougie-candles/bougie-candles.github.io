@@ -33,7 +33,11 @@ var P={
 "Daisy jar candle on Bougie Merry Christmas card":{n:"جار ديزي على كارت",p:170},
 "Wavy white candle with pink bows and hearts":{n:"تصميمات مخصوصة (Customized)",p:null,bd:3,imgs:["./wavy-bows.jpg?v=1","./zigzag-custom.jpg?v=1","./zigzag-blue.jpg?v=1","./zigzag-yellow.jpg?v=1","./zigzag-butterfly.jpg?v=1","./zigzag-sisu.jpg?v=1"]},
 "Pink flower jar candle on Bougie Merry Christmas card":{n:"جار زهرة وردي على كارت",p:200},
-"Gnome and Christmas tree jar candles with lids":{n:"جار جنوم + جار شجرة (الاتنين سوا)",p:280,bd:2}
+"Gnome and Christmas tree jar candles with lids":{n:"جار جنوم + جار شجرة (الاتنين سوا)",p:280,bd:2},
+"Pumpkin shaped concrete scented candles on a wooden stand":{n:"Pumpkin Concrete scented candle (شمعة قرع كونكريت)",p:200,unit:"للقطعة"},
+"Black concrete jar scented candle with a wooden lid":{n:"Concrete Jar scented candle (شمعة جار كونكريت)",p:280,unit:"للقطعة"},
+"Colorful half moon concrete candles on wood slices":{n:"Half Moon concrete candle (شمعة هاف مون كونكريت)",p:185,unit:"للقطعة"},
+"White Christmas jar candle with gingerbread and candy cane design":{n:"Christmas jar candle (شمعة جار الكريسماس)",p:100,unit:"للقطعة"}
 };
 var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
@@ -140,6 +144,10 @@ var EXTRA=[
 ["Gnome and Christmas tree jar candles with lids","./gnome-tree-jars.jpg?v=1","Pink flower jar candle on Bougie Merry Christmas card"],
 ["Wavy white candle with pink bows and hearts","./wavy-bows.jpg?v=1","Gnome and Christmas tree jar candles with lids"],
 ["Bonbon one night stand mini candles on a wooden slice","./bonbon-mini.jpg?v=1","Three candles, a green flower, a pink bubble flower and a teal bubble"],
+["Pumpkin shaped concrete scented candles on a wooden stand","./pumpkin-concrete.jpg?v=1","Bonbon one night stand mini candles on a wooden slice"],
+["Black concrete jar scented candle with a wooden lid","./concrete-jar.jpg?v=1","Pumpkin shaped concrete scented candles on a wooden stand"],
+["Colorful half moon concrete candles on wood slices","./halfmoon-concrete.jpg?v=1","Black concrete jar scented candle with a wooden lid"],
+["White Christmas jar candle with gingerbread and candy cane design","./christmas-jar.jpg?v=1","Colorful half moon concrete candles on wood slices"],
 ];
 function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
