@@ -37,7 +37,8 @@ var P={
 "Pumpkin shaped concrete scented candles on a wooden stand":{n:"Pumpkin Concrete scented candle (شمعة قرع كونكريت)",p:200,unit:"للقطعة"},
 "Black concrete jar scented candle with a wooden lid":{n:"Concrete Jar scented candle (شمعة جار كونكريت)",p:280,unit:"للقطعة"},
 "Colorful half moon concrete candles on wood slices":{n:"Half Moon concrete candle (شمعة هاف مون كونكريت)",p:185,unit:"للقطعة"},
-"White Christmas jar candle with gingerbread and candy cane design":{n:"Christmas jar candle (شمعة جار الكريسماس)",p:160,unit:"للقطعة"}
+"White Christmas jar candle with gingerbread and candy cane design":{n:"Christmas jar candle (شمعة جار الكريسماس)",p:160,unit:"للقطعة"},
+"Concrete set candle with red hearts on a matching tray":{n:"Concrete Set candle (شمعة سيت كونكريت)",p:240}
 };
 var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
@@ -148,6 +149,7 @@ var EXTRA=[
 ["Black concrete jar scented candle with a wooden lid","./concrete-jar.jpg?v=1","Pumpkin shaped concrete scented candles on a wooden stand"],
 ["Colorful half moon concrete candles on wood slices","./halfmoon-concrete.jpg?v=1","Black concrete jar scented candle with a wooden lid"],
 ["White Christmas jar candle with gingerbread and candy cane design","./christmas-jar.jpg?v=1","Colorful half moon concrete candles on wood slices"],
+["Concrete set candle with red hearts on a matching tray","./concrete-set.jpg?v=1","White Christmas jar candle with gingerbread and candy cane design"],
 ];
 function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
