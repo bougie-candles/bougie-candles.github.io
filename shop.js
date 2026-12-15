@@ -40,7 +40,7 @@ var P={
 "White Christmas jar candle with gingerbread and candy cane design":{n:"Christmas jar candle (شمعة جار الكريسماس)",p:160,unit:"للقطعة"},
 "Concrete set candle with red hearts on a matching tray":{n:"Concrete Set candle (شمعة سيت كونكريت)",p:240},
 "Two white Christmas jar candles with garland and pine designs":{n:"Christmas jar (جار الكريسماس)",p:160,unit:"للقطعة"},
-"Christmas shaped wax melts in Bougie Christmas cards":{n:"Christmas wax melts (واكس ميلتس أشكال الكريسماس)",p:15,unit:"للقطعة"}
+"Christmas shaped wax melts in Bougie Christmas cards":{n:"Christmas wax melts (واكس ميلتس أشكال الكريسماس)",p:15,unit:"للقطعة",vid:"./wax-melts-clip.mp4"}
 };
 var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
