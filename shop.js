@@ -34,12 +34,13 @@ var P={
 "Wavy white candle with pink bows and hearts":{n:"تصميمات مخصوصة (Customized)",p:null,bd:3,imgs:["./wavy-bows.jpg?v=1","./zigzag-custom.jpg?v=1","./zigzag-blue.jpg?v=1","./zigzag-yellow.jpg?v=1","./zigzag-butterfly.jpg?v=1","./zigzag-sisu.jpg?v=1"]},
 "Pink flower jar candle on Bougie Merry Christmas card":{n:"جار زهرة وردي على كارت",p:200},
 "Gnome and Christmas tree jar candles with lids":{n:"جار جنوم + جار شجرة (الاتنين سوا)",p:280,bd:2},
-"Pumpkin shaped concrete scented candles on a wooden stand":{n:"Pumpkin Concrete scented candle (شمعة قرع كونكريت)",p:200,unit:"للقطعة"},
+"Pumpkin shaped concrete scented candles on a wooden stand":{n:"Pumpkin Concrete scented candle (شمعة قرع كونكريت)",p:200,unit:"للقطعة",vid:"./pumpkin-clip.mp4"},
 "Black concrete jar scented candle with a wooden lid":{n:"Concrete Jar scented candle (شمعة جار كونكريت)",p:280,unit:"للقطعة"},
 "Colorful half moon concrete candles on wood slices":{n:"Half Moon concrete candle (شمعة هاف مون كونكريت)",p:185,unit:"للقطعة"},
 "White Christmas jar candle with gingerbread and candy cane design":{n:"Christmas jar candle (شمعة جار الكريسماس)",p:160,unit:"للقطعة"},
 "Concrete set candle with red hearts on a matching tray":{n:"Concrete Set candle (شمعة سيت كونكريت)",p:240},
-"Two white Christmas jar candles with garland and pine designs":{n:"Christmas jar (جار الكريسماس)",p:160,unit:"للقطعة"}
+"Two white Christmas jar candles with garland and pine designs":{n:"Christmas jar (جار الكريسماس)",p:160,unit:"للقطعة"},
+"Christmas shaped wax melts in Bougie Christmas cards":{n:"Christmas wax melts (واكس ميلتس أشكال الكريسماس)",p:15,unit:"للقطعة"}
 };
 var cart=[];try{cart=JSON.parse(localStorage.getItem("bgcart")||"[]")}catch(e){}
 function save(){try{localStorage.setItem("bgcart",JSON.stringify(cart))}catch(e){}upd()}
@@ -63,7 +64,7 @@ function price(it){return (it.from?"تبدأ من ":"")+it.u+" جنيه"}
 function product(alt,src){
  var d=P[alt];sheet.textContent="";
  var x=el("button","sp-x","×");x.onclick=close;sheet.appendChild(x);
- if(d.imgs){var st=el("div","sp-strip");d.imgs.forEach(function(u){var i2=el("img");i2.src=u;i2.alt=d.n;st.appendChild(i2)});sheet.appendChild(st)}else{var im=el("img");im.src=src;im.alt=alt;sheet.appendChild(im)}
+ if(d.imgs){var st=el("div","sp-strip");d.imgs.forEach(function(u){var i2=el("img");i2.src=u;i2.alt=d.n;st.appendChild(i2)});sheet.appendChild(st)}else if(d.vid){var vd=document.createElement("video");vd.src=d.vid;vd.poster=src;vd.autoplay=true;vd.loop=true;vd.muted=true;vd.defaultMuted=true;vd.playsInline=true;vd.setAttribute("playsinline","");vd.setAttribute("webkit-playsinline","");vd.controls=true;vd.preload="metadata";vd.className="sp-vid";vd.setAttribute("aria-label",d.n);sheet.appendChild(vd);var pl=vd.play&&vd.play();if(pl&&pl.catch)pl.catch(function(){})}else{var im=el("img");im.src=src;im.alt=alt;sheet.appendChild(im)}
  sheet.appendChild(el("h3","",d.n));
  var size=d.sizes?0:null,q=1,pr=el("div","sp-price"),tot=el("div","sp-note");
  function cur(){return d.sizes?d.sizes[size][1]:d.p}
@@ -152,6 +153,7 @@ var EXTRA=[
 ["White Christmas jar candle with gingerbread and candy cane design","./christmas-jar.jpg?v=1","Colorful half moon concrete candles on wood slices"],
 ["Concrete set candle with red hearts on a matching tray","./concrete-set.jpg?v=1","White Christmas jar candle with gingerbread and candy cane design"],
 ["Two white Christmas jar candles with garland and pine designs","./christmas-jar-2.jpg?v=1","Concrete set candle with red hearts on a matching tray"],
+["Christmas shaped wax melts in Bougie Christmas cards","./wax-melts.jpg?v=1","Two white Christmas jar candles with garland and pine designs"],
 ];
 function addSnow(){var g=document.querySelector(".bg-gal");if(!g)return;
  EXTRA.forEach(function(x,k){if(g.querySelector('[data-ex="'+k+'"]'))return;
